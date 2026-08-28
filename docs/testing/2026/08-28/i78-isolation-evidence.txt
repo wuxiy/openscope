@@ -1,0 +1,64 @@
+== REDACTED 2026-12-05 (public repository): non-OpenScope container identifiers replaced with deterministic pseudonyms; host details replaced with placeholders; see docs/testing/2026/08-29.md ==
+== I-evidence: 2026-08-28 16:42:18 ==
+--- all non-openscope containers (snapshot) ---
+1048a1af4c9b nc-34 Up 5 hours
+cc50ee8f8548 nc-09 Up 15 hours (healthy)
+fa914477dddf nc-03 Up 22 hours (healthy)
+978b858ae5a3 nc-02 Up 22 hours (healthy)
+fd3250ad2cd1 nc-01 Up 27 hours (healthy)
+d3c8fda26184 nc-27 Up 27 hours (healthy)
+adf7e0994746 nc-12 Up 7 days (healthy)
+d6e23ab9e844 nc-15 Up 7 days (healthy)
+7959acd3468f nc-11 Up 22 hours
+36b7ed9d354f nc-17 Up 8 days
+b0c08a537b2e nc-30 Up 9 days
+bf40df2e412e nc-18 Up 9 days
+c170476bcfae nc-31 Up 13 days
+a0dc71dbf6b6 nc-13 Up 2 weeks (healthy)
+a4f685b4f758 nc-14 Up 2 weeks
+c385328502f6 nc-33 Up 2 weeks
+cf259368a9da nc-10 Up 2 weeks (healthy)
+6a009a14fc89 nc-08 Up 2 weeks (healthy)
+55d7b585ceb3 nc-05 Up 2 weeks (healthy)
+d7ce823b9b20 nc-06 Up 2 weeks (healthy)
+f139369b9396 nc-04 Up 2 weeks (healthy)
+230a91fc3184 nc-07 Up 2 weeks (healthy)
+9e4a1dd58ccf nc-20 Up 3 weeks (healthy)
+b91e1e5cac15 nc-22 Up 4 weeks
+d689f458708a nc-26 Up 4 weeks
+a438a938b9ce nc-28 Up 8 days (healthy)
+7d4242ec766f nc-29 Up 7 days
+a81814932e96 nc-16 Up 4 weeks
+a34ba29ce2bd nc-23 Up 4 weeks
+5fba863e7a29 nc-25 Up 4 weeks (healthy)
+ce554b7d4d61 nc-21 Up 4 weeks (healthy)
+851e537d70fb nc-24 Up 4 weeks (healthy)
+f68f7d772f11 nc-19 Up 4 weeks (healthy)
+b94851a8c33c nc-32 Up 4 weeks (healthy)
+--- openscope-v01 containers ---
+openscope-v01-loki Up 38 minutes
+openscope-v01-tempo Up 39 minutes
+openscope-v01-prometheus Up 39 minutes
+openscope-v01-grafana Up 39 minutes
+openscope-v01-collector Up 39 minutes
+--- docker system df (before any op) ---
+TYPE            TOTAL     ACTIVE    SIZE      RECLAIMABLE
+Images          <redacted>
+Containers      <redacted>
+Local Volumes   <redacted>
+Build Cache     <redacted>
+--- explicit: we do NOT run prune; checking 'prune' absent from our commands ---
+prune-command-not-invoked: (no prune in evidence)
+--- volumes owned by openscope-v01 vs others ---
+openscope-v01_grafana-data
+openscope-v01_loki-data
+openscope-v01_prometheus-data
+openscope-v01_tempo-data
+--- networks owned by openscope-v01 ---
+openscope-v01_openscope-net
+--- host env (I2) ---
+<nproc redacted>
+               total        used        free      shared  buff/cache   available
+<free output redacted>
+github.com/docker/buildx v0.34.1 e0b0e77d18d3379bc1e0d55f3b37de288d36fe47
+DONE
