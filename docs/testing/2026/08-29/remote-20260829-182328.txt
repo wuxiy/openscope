@@ -1,0 +1,319 @@
+== REDACTED 2026-12-05 (public repository): non-OpenScope container identifiers replaced with deterministic pseudonyms; host details replaced with placeholders; see docs/testing/2026/08-29.md ==
+== preflight ==
+Linux <redacted-kernel> x86_64
+openjdk version "21.0.11" 2026-04-21 LTS
+Docker version 29.5.3, build d1c06ef
+Docker Compose version v5.1.4
+github.com/docker/buildx v0.34.1 e0b0e77d18d3379bc1e0d55f3b37de288d36fe47
+--workdir-filesystem--
+<redacted: filesystem usage>
+--ports--
+ports free
+initial OpenScope running containers=0
+== payload sync (7d52e669bdbbdfb37e09bd29b8a9affe3a62603f) ==
+payload transferred
+payload manifest sha256=6532156fed4c6fd76e643da1b6cb0bd36ee166a32f776d020301f1e86ad4b73b
+payload git state=dirty (manifest identifies working-tree contents)
+payload-manifest-ok
+== isolated JDK 21.0.12+8 ==
+openjdk version "21.0.12" 2026-07-21 LTS
+OpenJDK Runtime Environment Temurin-21.0.12+8 (build 21.0.12+8-LTS)
+OpenJDK 64-Bit Server VM Temurin-21.0.12+8 (build 21.0.12+8-LTS, mixed mode, sharing)
+javac 21.0.12
+isolated-jdk-sha-ok
+WARN agent jar not found locally at <local-repo>/dependencies/opentelemetry-javaagent.jar; attempting remote Maven Central download
+bbf83c151b6400709e2f225bdd07a04f839d9d13b8b93464241333fd25d3e3ba  opentelemetry-javaagent.jar
+agent sha verification:
+agent-sha-ok
+  ok digest match pom.xml
+  ok digest match distribution/bom.yaml
+  ok digest match distribution/standalone/docker-compose.yml
+  ok digest match tools/verify-v0.1.sh
+  ok digest match cli/openscope
+  ok digest match examples/springboot-simple/src/main/java/dev/openscope/sample/ProbeController.java
+  ok digest match grafana/dashboards/overview/openscope-overview.json
+== env ==
+== remote static and build gates ==
+-- executable prune guard --
+-- bom check --
+OpenScope BOM resolver — /root/workspace/openscope-v0.1/distribution/bom.yaml
+  ok otelcol-contrib sha256:1f2c54a30e713fac6b3ae77a1ec84010c2007e29ced8ec666214fc2f6739c1cc
+  ok prometheus sha256:5ce7540c3c00ef4ab0c9d2c995c6a5b9c421f44b4a115d97a2c7af3b1c21cbb0
+  ok tempo sha256:0296560ac66f8a3600d7fb3014a52c189d4d9c3549ad6ff441bf2409855d68d5
+  ok loki sha256:efd47c67f9bac88ca29bcf8cb997d9ab29d1848bd0aff579282295542a745952
+  ok grafana sha256:3fd54ae1214669f8355f065ec9f6445d5279a3d77095ab048ca045685272429b
+  ok query-curl sha256:d9b4541e214bcd85196d6e92e2753ac6d0ea699f0af5741f8c6cccbfcf00ef4b
+  ok java-jdk sha256:e4446ff06a276155697597cc0f1b15da004ff083f4964a35271ecee567177370
+BOM digest check PASSED
+-- compose config --
+compose-config-ok
+-- verify-docs --
+[verify-docs] structure:
+  ok README.md
+  ok OpenScope-项目架构.md
+  ok OpenScope-技术架构.md
+  ok distribution/bom.yaml
+  ok distribution/standalone/docker-compose.yml
+  ok distribution/standalone/.env.example
+  ok distribution/standalone/config/collector/collector.yaml
+  ok distribution/standalone/config/prometheus/prometheus.yml
+  ok distribution/standalone/config/tempo/tempo.yaml
+  ok distribution/standalone/config/loki/loki.yaml
+  ok grafana/provisioning/datasources/prometheus.yml
+  ok grafana/provisioning/datasources/tempo.yml
+  ok grafana/provisioning/datasources/loki.yml
+  ok grafana/provisioning/dashboards/dashboards.yml
+  ok grafana/dashboards/overview/openscope-overview.json
+  ok cli/openscope
+  ok agents/java/manifest.yaml
+  ok tools/resolve-bom.sh
+[verify-docs] placeholder & forbidden literal scan:
+  ok no 'latest' image references in distribution configs
+  ok no default admin password in tracked config
+  ok example password only in .env.example
+[verify-docs] plan and acceptance state consistency:
+  ok acceptance checklist is not claiming accepted closure
+[verify-docs] PASSED
+-- mvnw runtime --
+Apache Maven 3.9.12 (848fbb4bf2d427b72bdb2471c22fced7ebd9a7a1)
+Maven home: /root/.m2/wrapper/dists/apache-maven-3.9.12/6068d197
+Java version: 21.0.12, vendor: Eclipse Adoptium, runtime: /root/workspace/openscope-v0.1/dependencies/jdk-21.0.12+8
+Default locale: en_US, platform encoding: UTF-8
+OS name: "linux", version: "<redacted-kernel>", arch: "amd64", family: "unix"
+-- mvnw clean verify --
+remote static/build exit=0
+non-openscope container snapshot (before):
+adf7e0994746 nc-12 Up 8 days (healthy)
+a34ba29ce2bd nc-23 Up 4 weeks
+36b7ed9d354f nc-17 Up 10 days
+1048a1af4c9b nc-34 Up 31 hours
+c170476bcfae nc-31 Up 2 weeks
+b0c08a537b2e nc-30 Up 10 days
+f139369b9396 nc-04 Up 3 weeks (healthy)
+851e537d70fb nc-24 Up 4 weeks (healthy)
+7959acd3468f nc-11 Up 47 hours
+55d7b585ceb3 nc-05 Up 3 weeks (healthy)
+6a009a14fc89 nc-08 Up 3 weeks (healthy)
+230a91fc3184 nc-07 Up 3 weeks (healthy)
+a438a938b9ce nc-28 Up 9 days (healthy)
+a0dc71dbf6b6 nc-13 Up 2 weeks (healthy)
+d689f458708a nc-26 Up 4 weeks
+d6e23ab9e844 nc-15 Up 9 days (healthy)
+d7ce823b9b20 nc-06 Up 3 weeks (healthy)
+d3c8fda26184 nc-27 Up 2 days (healthy)
+c385328502f6 nc-33 Up 2 weeks
+a4f685b4f758 nc-14 Up 2 weeks
+fa914477dddf nc-03 Up 2 days (healthy)
+ce554b7d4d61 nc-21 Up 4 weeks (healthy)
+bf40df2e412e nc-18 Up 10 days
+5fba863e7a29 nc-25 Up 4 weeks (healthy)
+f68f7d772f11 nc-19 Up 4 weeks (healthy)
+7d4242ec766f nc-29 Up 8 days
+9e4a1dd58ccf nc-20 Up 3 weeks (healthy)
+a81814932e96 nc-16 Up 4 weeks
+cc50ee8f8548 nc-09 Up 41 hours (healthy)
+fd3250ad2cd1 nc-01 Up 2 days (healthy)
+978b858ae5a3 nc-02 Up 2 days (healthy)
+cf259368a9da nc-10 Up 2 weeks (healthy)
+b91e1e5cac15 nc-22 Up 4 weeks
+b94851a8c33c nc-32 Up 4 weeks (healthy)
+== remote runtime execution ==
+-- cli start --
+ Network openscope-v01_openscope-net Creating
+ Network openscope-v01_openscope-net Created
+ Volume openscope-v01_grafana-data Creating
+ Volume openscope-v01_grafana-data Created
+ Container openscope-v01-tempo Creating
+ Container openscope-v01-prometheus Creating
+ Container openscope-v01-loki Creating
+ Container openscope-v01-grafana Creating
+ Container openscope-v01-collector Creating
+ Container openscope-v01-collector Created
+ Container openscope-v01-tempo Created
+ Container openscope-v01-grafana Created
+ Container openscope-v01-prometheus Created
+ Container openscope-v01-loki Created
+ Container openscope-v01-tempo Starting
+ Container openscope-v01-prometheus Starting
+ Container openscope-v01-grafana Starting
+ Container openscope-v01-collector Starting
+ Container openscope-v01-loki Starting
+ Container openscope-v01-grafana Started
+ Container openscope-v01-prometheus Started
+ Container openscope-v01-tempo Started
+ Container openscope-v01-collector Started
+ Container openscope-v01-loki Started
+[1;32m[openscope][0m stack started: collector prometheus tempo loki grafana
+-- force recreate from current config, preserving volumes --
+ Container openscope-v01-prometheus Recreate
+ Container openscope-v01-tempo Recreate
+ Container openscope-v01-grafana Recreate
+ Container openscope-v01-loki Recreate
+ Container openscope-v01-collector Recreate
+ Container openscope-v01-collector Recreated
+ Container openscope-v01-prometheus Recreated
+ Container openscope-v01-grafana Recreated
+ Container openscope-v01-tempo Recreated
+ Container openscope-v01-loki Recreated
+ Container openscope-v01-prometheus Starting
+ Container openscope-v01-tempo Starting
+ Container openscope-v01-loki Starting
+ Container openscope-v01-grafana Starting
+ Container openscope-v01-collector Starting
+ Container openscope-v01-tempo Started
+ Container openscope-v01-prometheus Started
+ Container openscope-v01-loki Started
+ Container openscope-v01-collector Started
+ Container openscope-v01-grafana Started
+-- cli status --
+NAME                       IMAGE                                                                                                                                                                     COMMAND                  SERVICE      CREATED          STATUS         PORTS
+openscope-v01-collector    ghcr.io/open-telemetry/opentelemetry-collector-releases/opentelemetry-collector-contrib:0.159.0@sha256:1f2c54a30e713fac6b3ae77a1ec84010c2007e29ced8ec666214fc2f6739c1cc   "/otelcol-contrib --…"   collector    21 seconds ago   Up 9 seconds   127.0.0.1:4317-4318->4317-4318/tcp, 55679/tcp
+openscope-v01-grafana      grafana/grafana:13.2.0@sha256:3fd54ae1214669f8355f065ec9f6445d5279a3d77095ab048ca045685272429b                                                                            "/run.sh"                grafana      20 seconds ago   Up 9 seconds   127.0.0.1:13001->3000/tcp
+openscope-v01-loki         grafana/loki:3.7.6@sha256:efd47c67f9bac88ca29bcf8cb997d9ab29d1848bd0aff579282295542a745952                                                                                "/usr/bin/loki -conf…"   loki         20 seconds ago   Up 9 seconds   3100/tcp
+openscope-v01-prometheus   prom/prometheus:v3.14.0@sha256:5ce7540c3c00ef4ab0c9d2c995c6a5b9c421f44b4a115d97a2c7af3b1c21cbb0                                                                           "/bin/prometheus --c…"   prometheus   20 seconds ago   Up 9 seconds   9090/tcp
+openscope-v01-tempo        grafana/tempo:3.0.3@sha256:0296560ac66f8a3600d7fb3014a52c189d4d9c3549ad6ff441bf2409855d68d5                                                                               "/tempo -config.file…"   tempo        20 seconds ago   Up 9 seconds
+---
+NAMES                      STATUS
+openscope-v01-grafana      Up 9 seconds
+openscope-v01-loki         Up 9 seconds
+openscope-v01-tempo        Up 9 seconds
+openscope-v01-prometheus   Up 9 seconds
+openscope-v01-collector    Up 9 seconds
+-- cli doctor --
+[doctor] component health:
+  OK   collector container running
+  OK   prometheus container running
+  OK   tempo container running
+  OK   loki container running
+  OK   grafana container running
+[doctor] backend readiness:
+  OK   collector API ready
+  OK   prometheus API ready
+  OK   tempo API ready
+  OK   loki API ready
+[doctor] OTLP listeners:
+  OK   OTLP/HTTP 127.0.0.1:4318 reachable
+  OK   OTLP/gRPC 127.0.0.1:4317 reachable
+[doctor] Grafana and provisioned assets:
+  OK   grafana API ready
+  OK   datasource openscope-prometheus health
+  OK   datasource openscope-tempo health
+  OK   datasource openscope-loki health
+  OK   dashboard openscope-overview provisioned
+[doctor] permissions, storage and BOM:
+  OK   .env permissions 600
+  OK   runtime data directory writable
+  OK   prometheus data volume writable
+  OK   tempo data volume writable
+  OK   loki data volume writable
+  OK   grafana data volume writable
+  OK   collector image matches BOM
+  OK   prometheus image matches BOM
+  OK   tempo image matches BOM
+  OK   loki image matches BOM
+  OK   grafana image matches BOM
+  OK   workspace disk available=<redacted>GiB usage=<redacted>%
+[doctor] ALL OK
+-- verify-v0.1 run 1 --
+
+=== preflight ===
+  ok stack running
+
+=== sample app (Java Agent present) ===
+  ok app up (pid 4006274)
+  PASS sample started under Java Agent yes
+
+=== traffic generation ===
+ok:200 fail:500 sensitive:200
+
+=== Tempo (traces) ===
+  PASS traces found in Tempo (n=5)
+  PASS fetched traceID=b0bbe1582cb0aadd6455487808853a80
+  PASS trace resource attr site.id
+  PASS trace resource attr project.id
+  PASS trace resource attr deployment.environment.name
+  PASS trace resource attr service.namespace
+  PASS trace resource attr service.name
+  PASS trace resource attr service.instance.id
+  PASS trace resource attr service.version
+  PASS failure span evidence present (500/ERROR across traces)
+
+=== Prometheus (metrics) ===
+  PASS target_info present for openscope-sample
+  PASS prom label site_id
+  PASS prom label project_id
+  PASS prom label deployment_environment_name
+  PASS prom label service_version
+  PASS prom label job
+  PASS prom label instance
+  PASS job carries service identity openscope-sample
+  PASS http_server_request_duration_seconds_count series found
+  PASS Dashboard RED rate query returns filtered data
+  PASS Dashboard RED error query returns filtered data
+  PASS Dashboard RED p95 query returns filtered data
+
+=== Loki (logs) ===
+  PASS log lines found in Loki (n=16)
+  PASS log trace_id matches Tempo traceID (AC-D7/AC-08, trace=b0bbe1582cb0aadd6455487808853a80 streams=1)
+
+=== Grafana provisioning and datasource health (AC-F1..F4) ===
+  PASS datasource openscope-prometheus health OK
+  PASS datasource openscope-tempo health OK
+  PASS datasource openscope-loki health OK
+  PASS Grafana Dashboard openscope-overview provisioned
+
+=== redaction (AC-E1..E3) ===
+./tools/verify-v0.1.sh: line 351: shasum: command not found
+  synthetic canary fingerprint:
+  FAIL E1 application path leaked header/body canary
+  PASS E2 trace control stored
+  PASS E2 trace sensitive attributes deleted
+  PASS E2 metric control stored
+  PASS E2 metric sensitive attributes deleted
+  PASS E2 log control stored
+  PASS E2 log sensitive attributes deleted
+
+=== summary ===
+  checks=36 passed=35 failed=1
+VERIFY-V0.1 FAILED (1 failed)
+remote execution exit=1
+== evidence & cleanup ==
+[1;32m[openscope][0m stack stopped (volumes preserved — AC-G4)
+OpenScope restored to initial stopped state
+non-openscope container snapshot (after):
+adf7e0994746 nc-12 Up 8 days (healthy)
+a34ba29ce2bd nc-23 Up 4 weeks
+36b7ed9d354f nc-17 Up 10 days
+1048a1af4c9b nc-34 Up 31 hours
+c170476bcfae nc-31 Up 2 weeks
+b0c08a537b2e nc-30 Up 10 days
+f139369b9396 nc-04 Up 3 weeks (healthy)
+851e537d70fb nc-24 Up 4 weeks (healthy)
+7959acd3468f nc-11 Up 2 days
+55d7b585ceb3 nc-05 Up 3 weeks (healthy)
+6a009a14fc89 nc-08 Up 3 weeks (healthy)
+230a91fc3184 nc-07 Up 3 weeks (healthy)
+a438a938b9ce nc-28 Up 9 days (healthy)
+a0dc71dbf6b6 nc-13 Up 2 weeks (healthy)
+d689f458708a nc-26 Up 4 weeks
+d6e23ab9e844 nc-15 Up 9 days (healthy)
+d7ce823b9b20 nc-06 Up 3 weeks (healthy)
+d3c8fda26184 nc-27 Up 2 days (healthy)
+c385328502f6 nc-33 Up 2 weeks
+a4f685b4f758 nc-14 Up 2 weeks
+fa914477dddf nc-03 Up 2 days (healthy)
+ce554b7d4d61 nc-21 Up 4 weeks (healthy)
+bf40df2e412e nc-18 Up 10 days
+5fba863e7a29 nc-25 Up 4 weeks (healthy)
+f68f7d772f11 nc-19 Up 4 weeks (healthy)
+7d4242ec766f nc-29 Up 8 days
+9e4a1dd58ccf nc-20 Up 3 weeks (healthy)
+a81814932e96 nc-16 Up 4 weeks
+cc50ee8f8548 nc-09 Up 41 hours (healthy)
+fd3250ad2cd1 nc-01 Up 2 days (healthy)
+978b858ae5a3 nc-02 Up 2 days (healthy)
+cf259368a9da nc-10 Up 2 weeks (healthy)
+b91e1e5cac15 nc-22 Up 4 weeks
+b94851a8c33c nc-32 Up 4 weeks (healthy)
+FAIL non-openscope snapshot changed
+remote runner finished rc=1

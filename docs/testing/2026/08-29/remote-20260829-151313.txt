@@ -1,0 +1,12 @@
+== REDACTED 2026-12-05 (public repository): non-OpenScope container identifiers replaced with deterministic pseudonyms; host details replaced with placeholders; see docs/testing/2026/08-29.md ==
+== preflight ==
+Linux <redacted-kernel> x86_64
+openjdk version "21.0.11" 2026-04-21 LTS
+Docker version 29.5.3, build d1c06ef
+Docker Compose version v5.1.4
+github.com/docker/buildx v0.34.1 e0b0e77d18d3379bc1e0d55f3b37de288d36fe47
+<redacted: root filesystem usage>
+--ports--
+ports free
+BLOCKED disk guard available=<redacted>GiB usage=<redacted>%
+REMOTE ACCEPTANCE BLOCKED before payload sync or container operations

@@ -1,0 +1,347 @@
+== REDACTED 2026-12-05 (public repository): non-OpenScope container identifiers replaced with deterministic pseudonyms; host details replaced with placeholders; see docs/testing/2026/08-29.md ==
+== preflight ==
+Linux <redacted-kernel> x86_64
+openjdk version "21.0.11" 2026-04-21 LTS
+Docker version 29.5.3, build d1c06ef
+Docker Compose version v5.1.4
+github.com/docker/buildx v0.34.1 e0b0e77d18d3379bc1e0d55f3b37de288d36fe47
+--workdir-filesystem--
+<redacted: filesystem usage>
+--ports--
+ports free
+initial OpenScope running containers=0
+== payload sync (7d52e669bdbbdfb37e09bd29b8a9affe3a62603f) ==
+payload transferred
+payload manifest sha256=22df6fa0b27c78646f6b43ed9386ae34710bc9b89f3087d1829d55d01aa3186e
+payload git state=dirty (manifest identifies working-tree contents)
+payload-manifest-ok
+== isolated JDK 21.0.12+8 ==
+openjdk version "21.0.12" 2026-07-21 LTS
+OpenJDK Runtime Environment Temurin-21.0.12+8 (build 21.0.12+8-LTS)
+OpenJDK 64-Bit Server VM Temurin-21.0.12+8 (build 21.0.12+8-LTS, mixed mode, sharing)
+javac 21.0.12
+isolated-jdk-sha-ok
+WARN agent jar not found locally at <local-repo>/dependencies/opentelemetry-javaagent.jar; attempting remote Maven Central download
+bbf83c151b6400709e2f225bdd07a04f839d9d13b8b93464241333fd25d3e3ba  opentelemetry-javaagent.jar
+agent sha verification:
+agent-sha-ok
+  ok digest match pom.xml
+  ok digest match distribution/bom.yaml
+  ok digest match distribution/standalone/docker-compose.yml
+  ok digest match tools/verify-v0.1.sh
+  ok digest match cli/openscope
+  ok digest match examples/springboot-simple/src/main/java/dev/openscope/sample/ProbeController.java
+  ok digest match grafana/dashboards/overview/openscope-overview.json
+== env ==
+== remote static and build gates ==
+-- executable prune guard --
+-- bom check --
+OpenScope BOM resolver — /root/workspace/openscope-v0.1/distribution/bom.yaml
+  ok otelcol-contrib sha256:1f2c54a30e713fac6b3ae77a1ec84010c2007e29ced8ec666214fc2f6739c1cc
+  ok prometheus sha256:5ce7540c3c00ef4ab0c9d2c995c6a5b9c421f44b4a115d97a2c7af3b1c21cbb0
+  ok tempo sha256:0296560ac66f8a3600d7fb3014a52c189d4d9c3549ad6ff441bf2409855d68d5
+  ok loki sha256:efd47c67f9bac88ca29bcf8cb997d9ab29d1848bd0aff579282295542a745952
+  ok grafana sha256:3fd54ae1214669f8355f065ec9f6445d5279a3d77095ab048ca045685272429b
+  ok query-curl sha256:d9b4541e214bcd85196d6e92e2753ac6d0ea699f0af5741f8c6cccbfcf00ef4b
+  ok java-jdk sha256:e4446ff06a276155697597cc0f1b15da004ff083f4964a35271ecee567177370
+BOM digest check PASSED
+-- compose config --
+compose-config-ok
+-- verify-docs --
+[verify-docs] structure:
+  ok README.md
+  ok OpenScope-项目架构.md
+  ok OpenScope-技术架构.md
+  ok distribution/bom.yaml
+  ok distribution/standalone/docker-compose.yml
+  ok distribution/standalone/.env.example
+  ok distribution/standalone/config/collector/collector.yaml
+  ok distribution/standalone/config/prometheus/prometheus.yml
+  ok distribution/standalone/config/tempo/tempo.yaml
+  ok distribution/standalone/config/loki/loki.yaml
+  ok grafana/provisioning/datasources/prometheus.yml
+  ok grafana/provisioning/datasources/tempo.yml
+  ok grafana/provisioning/datasources/loki.yml
+  ok grafana/provisioning/dashboards/dashboards.yml
+  ok grafana/dashboards/overview/openscope-overview.json
+  ok cli/openscope
+  ok agents/java/manifest.yaml
+  ok tools/resolve-bom.sh
+[verify-docs] placeholder & forbidden literal scan:
+  ok no 'latest' image references in distribution configs
+  ok no default admin password in tracked config
+  ok example password only in .env.example
+[verify-docs] plan and acceptance state consistency:
+  ok acceptance checklist is not claiming accepted closure
+[verify-docs] PASSED
+-- mvnw runtime --
+Apache Maven 3.9.12 (848fbb4bf2d427b72bdb2471c22fced7ebd9a7a1)
+Maven home: /root/.m2/wrapper/dists/apache-maven-3.9.12/6068d197
+Java version: 21.0.12, vendor: Eclipse Adoptium, runtime: /root/workspace/openscope-v0.1/dependencies/jdk-21.0.12+8
+Default locale: en_US, platform encoding: UTF-8
+OS name: "linux", version: "<redacted-kernel>", arch: "amd64", family: "unix"
+-- mvnw clean verify --
+remote static/build exit=0
+non-openscope container snapshot (before):
+adf7e0994746a2237d3f48bdc116da07345a8660f92dcc967fd38fc9e2c4bcfc /nc-12 running true 0 <image>
+a34ba29ce2bd55363916468276bb1c0508206bdc3191dd6cc39446ad08525f90 /nc-23 running true 0 <image>
+36b7ed9d354f370c10037ace89aaf1d4f6e6384a79cc6e3e6603f8ee0b177f30 /nc-17 running true 0 <image>
+1048a1af4c9b32df4555cce49f5b4cab0fe6efcbdd28afdb9de8627e8a32cc94 /nc-34 running true 0 <image>
+c170476bcfae06e003e25acd0dfba1a23deee8fddc72200356c9cbb4674e083c /nc-31 running true 0 <image>
+b0c08a537b2ebc1b449a3693476bee91a70f678218b4356504c525d93fd1905f /nc-30 running true 0 <image>
+f139369b9396fcf740b4b1bd2e3ee4dd41313ce786959461db20c1202a4f4a44 /nc-04 running true 0 <image>
+851e537d70fbd0121979809421b77025a271a0458ee837485e8d4d267a3222f7 /nc-24 running true 0 <image>
+7959acd3468f49014e3765905a09bd55496ca77b7ae3b20171e333ebd86947c3 /nc-11 running true 0 <image>
+55d7b585ceb3ac1246d5b5dfcebfe9d6ed52e0db9908ba7918e6b99776e22afd /nc-05 running true 0 <image>
+6a009a14fc89650c158134fa6c2fce99b8b5a10d1bd19cc58f93267b8b6883ad /nc-08 running true 0 <image>
+230a91fc31845aa1bc1838bcffa94275efa48e6bc52bc857c8ffff8f652df3c2 /nc-07 running true 0 <image>
+a438a938b9ceb7e9a7d4afba443feb424c758449cd8a1756ddb5a367cd2f7705 /nc-28 running true 0 <image>
+a0dc71dbf6b6daca2ceca44c90848dac54633bea97d0cf8f9914ace6842b240b /nc-13 running true 0 <image>
+d689f458708a2ff56da0324a460e3d0c3d8c16b53f0f41bcaf69a24238aa1917 /nc-26 running true 0 <image>
+d6e23ab9e844b3ea8fe3e960ae45a215fe4466beb6104a20030ebda21df8a4ad /nc-15 running true 0 <image>
+d7ce823b9b20c37115f651154fe98405ddcbc5ca69c5d3025beda8012711f45d /nc-06 running true 0 <image>
+d3c8fda26184840f65a61c64018222977a354929f100f1ee60822c525eeb4806 /nc-27 running true 0 <image>
+c385328502f61901c14e5ce5123a734a4af255f9255c1e196f88291431093038 /nc-33 running true 0 <image>
+a4f685b4f75845e4e001d556148e4d4c596a3445587dbef6e5f461467ad1e41d /nc-14 running true 0 <image>
+fa914477dddfc2eb4174af5086841c7977a647eefa22c0382af028ab30b5790e /nc-03 running true 0 <image>
+ce554b7d4d6174e75b7d168ce32f49fed8129d3d2c72420c4659263312f487cb /nc-21 running true 0 <image>
+bf40df2e412e8753c242673ca6c2df60774457df8a3dc6b5e1baa70d6e596154 /nc-18 running true 0 <image>
+5fba863e7a2993faf7bbc7255fb8ee3cb73664d8fa9471b771cdeaf90617e55e /nc-25 running true 0 <image>
+f68f7d772f11f42ef1b715f8701f50b323190e065bf26000cf1e37c783dc22f4 /nc-19 running true 0 <image>
+7d4242ec766ff9ce7fb3479e3224ac152a67f757d24506f7ce9487d3b017edf2 /nc-29 running true 0 <image>
+9e4a1dd58ccfc17a1910347ecde514754722f43704fbd33acffe7aa51d4c7f9c /nc-20 running true 0 <image>
+a81814932e969722d8292b870597e8de9cba079f6d597dc41ad709c13ed8dde4 /nc-16 running true 0 <image>
+cc50ee8f8548d13c208254ab23f2f11ea802587b8303d37d99ec4fd3404a5816 /nc-09 running true 0 <image>
+fd3250ad2cd1d8013515e750a0fe36f772bda8f4ff0a356f42a926e8305ece80 /nc-01 running true 0 <image>
+978b858ae5a341304c5d5045dbd3807c5714939987f224515fb42967c0167bfc /nc-02 running true 0 <image>
+cf259368a9dae791c1b0496ab44536d2bd82c67db7d1e27fa992939739cb9359 /nc-10 running true 0 <image>
+b91e1e5cac15ed35458161d1bc0f6583632b7afa6ac54e7dfec5aa23a80eb554 /nc-22 running true 0 <image>
+b94851a8c33c3d6a355b02cd7c766ba2f35a227189eb4d7daef3316fec3963c0 /nc-32 running true 0 <image>
+== remote runtime execution ==
+-- cli start --
+ Container openscope-v01-grafana Recreate
+ Container openscope-v01-grafana Recreated
+ Container openscope-v01-loki Starting
+ Container openscope-v01-prometheus Starting
+ Container openscope-v01-tempo Starting
+ Container openscope-v01-collector Starting
+ Container openscope-v01-grafana Starting
+ Container openscope-v01-grafana Started
+ Container openscope-v01-loki Started
+ Container openscope-v01-prometheus Started
+ Container openscope-v01-collector Started
+ Container openscope-v01-tempo Started
+[1;32m[openscope][0m stack started: collector prometheus tempo loki grafana
+-- force recreate from current config, preserving volumes --
+ Container openscope-v01-prometheus Recreate
+ Container openscope-v01-tempo Recreate
+ Container openscope-v01-collector Recreate
+ Container openscope-v01-loki Recreate
+ Container openscope-v01-grafana Recreate
+ Container openscope-v01-collector Recreated
+ Container openscope-v01-prometheus Recreated
+ Container openscope-v01-grafana Recreated
+ Container openscope-v01-tempo Recreated
+ Container openscope-v01-loki Recreated
+ Container openscope-v01-tempo Starting
+ Container openscope-v01-loki Starting
+ Container openscope-v01-collector Starting
+ Container openscope-v01-prometheus Starting
+ Container openscope-v01-grafana Starting
+ Container openscope-v01-prometheus Started
+ Container openscope-v01-grafana Started
+ Container openscope-v01-loki Started
+ Container openscope-v01-tempo Started
+ Container openscope-v01-collector Started
+-- synchronize persisted Grafana admin password --
+logger=settings t=2026-08-29T11:11:54.742779789Z level=info msg="Starting Grafana" version=13.2.0 commit=f681b1359f6a0b8ecb9f2c49a88ac72b75bde73b branch=release-13.2.0#patched compiled=2026-08-17T22:44:20Z
+logger=settings t=2026-08-29T11:11:54.744241233Z level=info msg="Unified migration configs enforced" storage_type=unified target=[all]
+logger=settings t=2026-08-29T11:11:54.744311715Z level=info msg="Enforcing mode 5 for resource in unified storage" resource=folders.folder.grafana.app
+logger=settings t=2026-08-29T11:11:54.744324467Z level=info msg="Enforcing mode 5 for resource in unified storage" resource=dashboards.dashboard.grafana.app
+logger=settings t=2026-08-29T11:11:54.744334195Z level=info msg="Enforcing mode 5 for resource in unified storage" resource=shorturls.shorturl.grafana.app
+logger=settings t=2026-08-29T11:11:54.74434482Z level=info msg="Enforcing mode 5 for resource in unified storage" resource=playlists.playlist.grafana.app
+logger=settings t=2026-08-29T11:11:54.744541318Z level=info msg="Config loaded from" file=/usr/share/grafana/conf/defaults.ini
+logger=settings t=2026-08-29T11:11:54.744557564Z level=info msg="Config loaded from" file=/etc/grafana/grafana.ini
+logger=settings t=2026-08-29T11:11:54.744576948Z level=info msg="Config overridden from Environment variable" var="GF_PATHS_DATA=/var/lib/grafana"
+logger=settings t=2026-08-29T11:11:54.74459979Z level=info msg="Config overridden from Environment variable" var="GF_PATHS_LOGS=/var/log/grafana"
+logger=settings t=2026-08-29T11:11:54.74460978Z level=info msg="Config overridden from Environment variable" var="GF_PATHS_PLUGINS=/var/lib/grafana/plugins"
+logger=settings t=2026-08-29T11:11:54.744619336Z level=info msg="Config overridden from Environment variable" var="GF_PATHS_PROVISIONING=/etc/grafana/provisioning"
+logger=settings t=2026-08-29T11:11:54.7446291Z level=info msg="Config overridden from Environment variable" var="GF_SECURITY_ADMIN_USER=admin"
+logger=settings t=2026-08-29T11:11:54.744639779Z level=info msg="Config overridden from Environment variable" var="GF_SECURITY_ADMIN_PASSWORD=*********"
+logger=settings t=2026-08-29T11:11:54.744649774Z level=info msg="Config overridden from Environment variable" var="GF_USERS_ALLOW_SIGN_UP=false"
+logger=settings t=2026-08-29T11:11:54.744672456Z level=info msg="Config overridden from Environment variable" var="GF_PATHS_HOME=/usr/share/grafana"
+logger=settings t=2026-08-29T11:11:54.744686045Z level=info msg="Config overridden from Environment variable" var="GF_PATHS_CONFIG=/etc/grafana/grafana.ini"
+logger=settings t=2026-08-29T11:11:54.744699135Z level=info msg=Target target=[all]
+logger=settings t=2026-08-29T11:11:54.744710422Z level=info msg="Path Home" path=/usr/share/grafana
+logger=settings t=2026-08-29T11:11:54.744722594Z level=info msg="Path Data" path=/var/lib/grafana
+logger=settings t=2026-08-29T11:11:54.744731711Z level=info msg="Path Logs" path=/var/log/grafana
+logger=settings t=2026-08-29T11:11:54.744740179Z level=info msg="Path Plugins" path="[/var/lib/grafana/plugins /usr/share/grafana/data/plugins-bundled]"
+logger=settings t=2026-08-29T11:11:54.744752205Z level=info msg="Path Provisioning" path=/etc/grafana/provisioning
+logger=settings t=2026-08-29T11:11:54.744761215Z level=info msg="App mode production"
+logger=featuremgmt t=2026-08-29T11:11:54.745298816Z level=info msg=FeatureToggles alertRuleRestore=true alertingBulkActionsInUI=true alertingImportYAMLUI=true alertingListViewV2=true alertingMigrationUI=true alertingNavigationV2=true alertingNotificationsStepMode=true alertingQueryAndExpressionsStepMode=true alertingRulePermanentlyDelete=true alertingRuleRecoverDeleted=true alertingRuleVersionHistoryRestore=true alertingUIOptimizeReducer=true alertingUIUseBackendFilters=true alertingUIUseFullyCompatBackendFilters=true alertingUseNewSimplifiedRoutingHashAlgorithm=true annotationPermissionUpdate=true auditLoggingAppPlatform=true awsAsyncQueryCaching=true awsDatasourcesTempCredentials=true azureMonitorEnableUserAuth=true azureMonitorPrometheusExemplars=true azureResourcePickerUpdates=true cloudWatchCrossAccountQuerying=true cloudWatchNewLabelParsing=true cloudWatchRoundUpEndTime=true dashboardNewLayouts=true dashboardUnifiedDrilldownControls=true disableScriptedDashboards=true enableSCIM=true feedbackButton=true grafana.dashboardSettingsRedesign=true grafana.newPreferencesPage=true grafana.queryVarEditorRedesign=true grafana.scenesFlickeringFix=true grafana.unifiedDataSourcePicker=true grafana.viewPanelPane=true grafanaAssistantInProfilesDrilldown=true improvedExternalSessionHandling=true improvedExternalSessionHandlingSAML=true lokiLabelNamesQueryApi=true lokiQuerySplitting=true newClickhouseConfigPageDesign=true newSavedQueriesExperience=true onlyStoreActionSets=true preferences.rerouteLegacyAPIs=true profilesExemplars=true prometheusAzureOverrideAudience=true prometheusTypeMigration=true provisioning.gitConventions=true provisioning.readmes=true provisioning.userAttribution=true provisioningFolderMetadata=true pyroscopeUTF8LabelNames=true queryLibrary=true react19=true rememberUserOrgForSso=true renderAuthJWT=true restrictedPluginApis=true savedQueriesRBAC=true sqlExpressions=true useKubernetesShortURLsAPI=true useSessionStorageForRedirection=true
+logger=sqlstore t=2026-08-29T11:11:54.745482111Z level=info msg="Connecting to DB" dbtype=sqlite3
+logger=sqlstore t=2026-08-29T11:11:54.745498608Z level=info msg="Using SQLite driver" driver=modernc.org/sqlite
+logger=migrator t=2026-08-29T11:11:54.74655061Z level=info msg="Starting DB migrations"
+logger=migrator t=2026-08-29T11:11:54.761751307Z level=info msg="migrations completed" performed=0 skipped=719 duration=1.034187ms
+logger=secrets t=2026-08-29T11:11:54.762418557Z level=info msg="Envelope encryption state" currentprovider=secretKey.v1
+logger=accesscontrol.service t=2026-08-29T11:11:54.762751037Z level=info msg="Starting migration to remove deprecated permissions" migration=removeDeprecatedPermissions
+logger=accesscontrol.service t=2026-08-29T11:11:54.763259869Z level=info msg="Completed migration to remove deprecated permissions" migration=removeDeprecatedPermissions totalRemoved=0 duration=508.248µs
+logger=secret-migrator t=2026-08-29T11:11:54.763413406Z level=info msg="Starting DB migrations"
+logger=secret-migrator t=2026-08-29T11:11:54.764182437Z level=info msg="migrations completed" performed=0 skipped=35 duration=52.139µs
+
+Admin password changed successfully ✔
+
+
+
+-- cli status --
+NAME                       IMAGE                                                                                                                                                                     COMMAND                  SERVICE      CREATED          STATUS         PORTS
+openscope-v01-collector    ghcr.io/open-telemetry/opentelemetry-collector-releases/opentelemetry-collector-contrib:0.159.0@sha256:1f2c54a30e713fac6b3ae77a1ec84010c2007e29ced8ec666214fc2f6739c1cc   "/otelcol-contrib --…"   collector    21 seconds ago   Up 9 seconds   127.0.0.1:4317-4318->4317-4318/tcp, 55679/tcp
+openscope-v01-grafana      grafana/grafana:13.2.0@sha256:3fd54ae1214669f8355f065ec9f6445d5279a3d77095ab048ca045685272429b                                                                            "/run.sh"                grafana      21 seconds ago   Up 9 seconds   127.0.0.1:13001->3000/tcp
+openscope-v01-loki         grafana/loki:3.7.6@sha256:efd47c67f9bac88ca29bcf8cb997d9ab29d1848bd0aff579282295542a745952                                                                                "/usr/bin/loki -conf…"   loki         21 seconds ago   Up 9 seconds   3100/tcp
+openscope-v01-prometheus   prom/prometheus:v3.14.0@sha256:5ce7540c3c00ef4ab0c9d2c995c6a5b9c421f44b4a115d97a2c7af3b1c21cbb0                                                                           "/bin/prometheus --c…"   prometheus   21 seconds ago   Up 9 seconds   9090/tcp
+openscope-v01-tempo        grafana/tempo:3.0.3@sha256:0296560ac66f8a3600d7fb3014a52c189d4d9c3549ad6ff441bf2409855d68d5                                                                               "/tempo -config.file…"   tempo        21 seconds ago   Up 9 seconds
+---
+NAMES                      STATUS
+openscope-v01-grafana      Up 9 seconds
+openscope-v01-loki         Up 9 seconds
+openscope-v01-tempo        Up 9 seconds
+openscope-v01-prometheus   Up 9 seconds
+openscope-v01-collector    Up 9 seconds
+-- cli doctor --
+[doctor] component health:
+  OK   collector container running
+  OK   prometheus container running
+  OK   tempo container running
+  OK   loki container running
+  OK   grafana container running
+[doctor] backend readiness:
+  OK   collector API ready
+  OK   prometheus API ready
+  OK   tempo API ready
+  OK   loki API ready
+[doctor] OTLP listeners:
+  OK   OTLP/HTTP 127.0.0.1:4318 reachable
+  OK   OTLP/gRPC 127.0.0.1:4317 reachable
+[doctor] Grafana and provisioned assets:
+  OK   grafana authenticated API ready
+  OK   datasource openscope-prometheus health
+  OK   datasource openscope-tempo health
+  OK   datasource openscope-loki health
+  OK   dashboard openscope-overview provisioned
+[doctor] permissions, storage and BOM:
+  OK   .env permissions 600
+  OK   runtime data directory writable
+  OK   prometheus data volume writable
+  OK   tempo data volume writable
+  OK   loki data volume writable
+  OK   grafana data volume writable
+  OK   collector image matches BOM
+  OK   prometheus image matches BOM
+  OK   tempo image matches BOM
+  OK   loki image matches BOM
+  OK   grafana image matches BOM
+  OK   workspace disk available=<redacted>GiB usage=<redacted>%
+[doctor] ALL OK
+-- verify-v0.1 run 1 --
+
+=== preflight ===
+  ok stack running
+
+=== sample app (Java Agent present) ===
+  ok app up (pid 4132796)
+  PASS sample started under Java Agent yes
+
+=== traffic generation ===
+ok:200 fail:500 sensitive:200
+
+=== Tempo (traces) ===
+  PASS traces found in Tempo (n=10)
+  PASS fetched traceID=d002841b1bec4f6701cfa20cc41547dc
+  PASS trace resource attr site.id
+  PASS trace resource attr project.id
+  PASS trace resource attr deployment.environment.name
+  PASS trace resource attr service.namespace
+  PASS trace resource attr service.name
+  PASS trace resource attr service.instance.id
+  PASS trace resource attr service.version
+  PASS failure span evidence present (500/ERROR across traces)
+
+=== Prometheus (metrics) ===
+  PASS target_info present for openscope-sample
+  PASS prom label site_id
+  PASS prom label project_id
+  PASS prom label deployment_environment_name
+  PASS prom label service_version
+  PASS prom label job
+  PASS prom label instance
+  PASS job carries service identity openscope-sample
+  PASS http_server_request_duration_seconds_count series found
+  PASS Dashboard RED rate query returns filtered data
+  PASS Dashboard RED error query returns filtered data
+  PASS Dashboard RED p95 query returns filtered data
+
+=== Loki (logs) ===
+  PASS log lines found in Loki (n=64)
+  PASS log trace_id matches Tempo traceID (AC-D7/AC-08, trace=d002841b1bec4f6701cfa20cc41547dc streams=1)
+
+=== Grafana provisioning and datasource health (AC-F1..F4) ===
+  PASS datasource openscope-prometheus health OK
+  PASS datasource openscope-tempo health OK
+  PASS datasource openscope-loki health OK
+  PASS Grafana Dashboard openscope-overview provisioned
+
+=== redaction (AC-E1..E3) ===
+  synthetic canary fingerprint: 79890bd7b9b7
+  E1 sanitized locator: log.body
+  FAIL E1 application path leaked header/body canary in signal(s): log
+  PASS E2 trace control stored
+  PASS E2 trace sensitive attributes deleted
+  PASS E2 metric control stored
+  PASS E2 metric sensitive attributes deleted
+  PASS E2 log control stored
+  PASS E2 log sensitive attributes deleted
+
+=== summary ===
+  checks=36 passed=35 failed=1
+VERIFY-V0.1 FAILED (1 failed)
+remote execution exit=1
+== evidence & cleanup ==
+[1;32m[openscope][0m stack stopped (volumes preserved — AC-G4)
+OpenScope restored to initial stopped state
+non-openscope container snapshot (after):
+adf7e0994746a2237d3f48bdc116da07345a8660f92dcc967fd38fc9e2c4bcfc /nc-12 running true 0 <image>
+a34ba29ce2bd55363916468276bb1c0508206bdc3191dd6cc39446ad08525f90 /nc-23 running true 0 <image>
+36b7ed9d354f370c10037ace89aaf1d4f6e6384a79cc6e3e6603f8ee0b177f30 /nc-17 running true 0 <image>
+1048a1af4c9b32df4555cce49f5b4cab0fe6efcbdd28afdb9de8627e8a32cc94 /nc-34 running true 0 <image>
+c170476bcfae06e003e25acd0dfba1a23deee8fddc72200356c9cbb4674e083c /nc-31 running true 0 <image>
+b0c08a537b2ebc1b449a3693476bee91a70f678218b4356504c525d93fd1905f /nc-30 running true 0 <image>
+f139369b9396fcf740b4b1bd2e3ee4dd41313ce786959461db20c1202a4f4a44 /nc-04 running true 0 <image>
+851e537d70fbd0121979809421b77025a271a0458ee837485e8d4d267a3222f7 /nc-24 running true 0 <image>
+7959acd3468f49014e3765905a09bd55496ca77b7ae3b20171e333ebd86947c3 /nc-11 running true 0 <image>
+55d7b585ceb3ac1246d5b5dfcebfe9d6ed52e0db9908ba7918e6b99776e22afd /nc-05 running true 0 <image>
+6a009a14fc89650c158134fa6c2fce99b8b5a10d1bd19cc58f93267b8b6883ad /nc-08 running true 0 <image>
+230a91fc31845aa1bc1838bcffa94275efa48e6bc52bc857c8ffff8f652df3c2 /nc-07 running true 0 <image>
+a438a938b9ceb7e9a7d4afba443feb424c758449cd8a1756ddb5a367cd2f7705 /nc-28 running true 0 <image>
+a0dc71dbf6b6daca2ceca44c90848dac54633bea97d0cf8f9914ace6842b240b /nc-13 running true 0 <image>
+d689f458708a2ff56da0324a460e3d0c3d8c16b53f0f41bcaf69a24238aa1917 /nc-26 running true 0 <image>
+d6e23ab9e844b3ea8fe3e960ae45a215fe4466beb6104a20030ebda21df8a4ad /nc-15 running true 0 <image>
+d7ce823b9b20c37115f651154fe98405ddcbc5ca69c5d3025beda8012711f45d /nc-06 running true 0 <image>
+d3c8fda26184840f65a61c64018222977a354929f100f1ee60822c525eeb4806 /nc-27 running true 0 <image>
+c385328502f61901c14e5ce5123a734a4af255f9255c1e196f88291431093038 /nc-33 running true 0 <image>
+a4f685b4f75845e4e001d556148e4d4c596a3445587dbef6e5f461467ad1e41d /nc-14 running true 0 <image>
+fa914477dddfc2eb4174af5086841c7977a647eefa22c0382af028ab30b5790e /nc-03 running true 0 <image>
+ce554b7d4d6174e75b7d168ce32f49fed8129d3d2c72420c4659263312f487cb /nc-21 running true 0 <image>
+bf40df2e412e8753c242673ca6c2df60774457df8a3dc6b5e1baa70d6e596154 /nc-18 running true 0 <image>
+5fba863e7a2993faf7bbc7255fb8ee3cb73664d8fa9471b771cdeaf90617e55e /nc-25 running true 0 <image>
+f68f7d772f11f42ef1b715f8701f50b323190e065bf26000cf1e37c783dc22f4 /nc-19 running true 0 <image>
+7d4242ec766ff9ce7fb3479e3224ac152a67f757d24506f7ce9487d3b017edf2 /nc-29 running true 0 <image>
+9e4a1dd58ccfc17a1910347ecde514754722f43704fbd33acffe7aa51d4c7f9c /nc-20 running true 0 <image>
+a81814932e969722d8292b870597e8de9cba079f6d597dc41ad709c13ed8dde4 /nc-16 running true 0 <image>
+cc50ee8f8548d13c208254ab23f2f11ea802587b8303d37d99ec4fd3404a5816 /nc-09 running true 0 <image>
+fd3250ad2cd1d8013515e750a0fe36f772bda8f4ff0a356f42a926e8305ece80 /nc-01 running true 0 <image>
+978b858ae5a341304c5d5045dbd3807c5714939987f224515fb42967c0167bfc /nc-02 running true 0 <image>
+cf259368a9dae791c1b0496ab44536d2bd82c67db7d1e27fa992939739cb9359 /nc-10 running true 0 <image>
+b91e1e5cac15ed35458161d1bc0f6583632b7afa6ac54e7dfec5aa23a80eb554 /nc-22 running true 0 <image>
+b94851a8c33c3d6a355b02cd7c766ba2f35a227189eb4d7daef3316fec3963c0 /nc-32 running true 0 <image>
+non-openscope snapshot unchanged
+remote runner finished rc=1
