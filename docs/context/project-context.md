@@ -74,7 +74,7 @@ Mark only the optional layers this project actually maintains.
 - [x] `docs/audits/`
 - [x] `docs/testing/`
 - [x] `docs/skills/`
-- [ ] `docs/analysis/`
+- [x] `docs/analysis/`
 - [ ] `docs/retrospectives/`
 - [ ] `docs/lessons/`
 
