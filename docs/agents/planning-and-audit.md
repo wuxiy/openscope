@@ -22,7 +22,7 @@
 - 有清晰现有测试覆盖的单文件行为修复
 - 小规模低风险多文件修改：约 **1–3 个非生成文件**、~200 行以内，且不触碰 contract、data/model、auth、permission、integration、deployment、跨 surface 行为、文档冲突或未决产品风险
 
-即使走 no-plan path，也不允许凭 chat 记忆宣布完成——**cold replay**：对照真实 diff 和真实 verification 命令核验后，补一条 log entry。
+即使走 no-plan path，也不允许凭 chat 记忆宣布完成——**cold replay**：对照真实 diff 和真实 verification 命令核验；属于有意义的代码变更时，按 [docs-maintenance](docs-structure-and-maintenance.md) 补 dev log。
 
 阈值以本文件为准：`00-plan-authoring-and-execution-guide.md` 是引擎模板，其中 “more than 5 total files” 的文件数阈值，以及把 “simple local bug fix with clear existing test” 归为 Full plan 的决策表行，在本项目按本文件执行。
 
