@@ -13,6 +13,8 @@
 
 ## Observed Facts
 
+> Redacted 2026-12-05 for the public repository: the host address, OS/hardware/disk figures, unrelated workload names and mirror details were replaced with placeholders. The verdict and the required plan revisions are unaffected.
+
 | Dimension | Evidence |
 | --- | --- |
 | Host | Linux `x86_64` (distribution and kernel release redacted) |

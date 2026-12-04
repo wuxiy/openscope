@@ -1,5 +1,5 @@
 {
-  "_comment": "Shared defaults for all missions. Fill commands.* for YOUR stack.",
+  "_comment": "Shared defaults for all missions. commands are the repo-wide defaults; each mission writes its own commands block explicitly.",
   "model": "zhipuai-coding-plan/glm-5.2",
   "parseModel": "zhipuai-coding-plan/glm-4.7-flash",
   "agent": "build",
@@ -11,10 +11,8 @@
   "auditsDir": "docs/audits",
   "contextDir": "docs/context",
   "commands": {
-    "test": "REPLACE_WITH_YOUR_TEST_COMMAND",
-    "build": "REPLACE_WITH_YOUR_BUILD_COMMAND",
-    "lint": "REPLACE_WITH_YOUR_LINT_COMMAND",
-    "typecheck": "REPLACE_WITH_YOUR_TYPECHECK_COMMAND"
+    "test": "./mvnw -q -pl examples/springboot-simple -am verify",
+    "lint": "./tools/verify-docs.sh"
   },
   "commitFormat": "<type>(<scope>): <description>"
 }

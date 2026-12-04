@@ -42,11 +42,19 @@ remote() { "${SSH_CMD[@]}" "$HOST" "$@"; }
 remote_non_openscope_snapshot() { # <remote-output-path>
   remote "docker ps -q | while read -r id; do name=\$(docker inspect --format '{{.Name}}' \"\$id\"); case \"\$name\" in /$PROJ-*) continue ;; esac; docker inspect --format '{{.Id}} {{.Name}} {{.State.Status}} {{.State.Running}} {{.RestartCount}} {{.Config.Image}}' \"\$id\"; done | sort > '$1'"
 }
+record_snapshot_evidence() { # <label> <remote-snapshot-path>
+  # Committed evidence records only the count and digest of the snapshot. Names, IDs and images of
+  # unrelated workloads on the shared host go to a git-ignored local log only (the unchanged check
+  # below still diffs the full remote snapshots).
+  local raw="$EVIDENCE_DIR/non-openscope-$STAMP-$1.log"
+  remote "cat '$2'" > "$raw"
+  say "non-openscope container snapshot ($1): containers=$(wc -l < "$raw" | tr -d ' ') sha256=$(shasum -a 256 "$raw" | cut -d' ' -f1) raw-list=$raw (git-ignored)"
+}
 
 # --- preflight & host snapshot ----------------------------------------------------
 say "== preflight =="
 set +e
-PREFLIGHT="$(remote "set -eu; test -d '$R' || { echo 'BLOCKED remote workdir missing: $R'; exit 1; }; for tool in wget tar sha256sum; do command -v \"\$tool\" >/dev/null 2>&1 || { echo \"BLOCKED required bootstrap tool missing: \$tool\"; exit 1; }; done; uname -srm; java -version 2>&1 | head -1 || true; docker --version; docker compose version; docker buildx version; echo '--workdir-filesystem--'; df -hP '$R' | tail -1; echo '--ports--'; ss -ltn | grep -E ':(13001|4317|4318) ' || echo 'ports free'; set -- \$(df -kP '$R' | tail -1); avail_gi=\$((\$4/1024/1024)); use=\${5%%%}; [ \"\$avail_gi\" -ge 10 ] && [ \"\$use\" -lt 90 ] || { echo \"BLOCKED disk guard workdir=$R available=\${avail_gi}GiB usage=\${use}%\"; exit 1; }")"
+PREFLIGHT="$(remote "set -eu; test -d '$R' || { echo 'BLOCKED remote workdir missing: $R'; exit 1; }; for tool in wget tar sha256sum; do command -v \"\$tool\" >/dev/null 2>&1 || { echo \"BLOCKED required bootstrap tool missing: \$tool\"; exit 1; }; done; uname -sm; java -version 2>&1 | head -1 || true; docker --version; docker compose version; docker buildx version; echo '--workdir-filesystem--'; echo '--ports--'; ss -ltn | grep -E ':(13001|4317|4318) ' || echo 'ports free'; set -- \$(df -kP '$R' | tail -1); avail_gi=\$((\$4/1024/1024)); use=\${5%%%}; [ \"\$avail_gi\" -ge 10 ] && [ \"\$use\" -lt 90 ] || { echo \"BLOCKED disk guard workdir=$R available=\${avail_gi}GiB usage=\${use}%\"; exit 1; }")"
 PREFLIGHT_RC=$?
 set -e
 say "$PREFLIGHT"
@@ -190,8 +198,7 @@ fi
 
 # --- runtime acceptance -----------------------------------------------------------
 remote_non_openscope_snapshot "$DEP/non-openscope-before.txt"
-say "non-openscope container snapshot (before):"
-remote "cat $DEP/non-openscope-before.txt" | tee -a "$EVID"
+record_snapshot_evidence before "$DEP/non-openscope-before.txt"
 say "== remote runtime execution =="
 set +e
 remote "export JAVA_HOME='$JDK_HOME'; export PATH=\"\$JAVA_HOME/bin:\$PATH\"; cd $R \
@@ -232,8 +239,7 @@ else
   say "OpenScope left running to match initial state"
 fi
 remote_non_openscope_snapshot "$DEP/non-openscope-after.txt"
-say "non-openscope container snapshot (after):"
-remote "cat $DEP/non-openscope-after.txt" | tee -a "$EVID"
+record_snapshot_evidence after "$DEP/non-openscope-after.txt"
 if remote "diff -u $DEP/non-openscope-before.txt $DEP/non-openscope-after.txt >/dev/null"; then
   say "non-openscope snapshot unchanged"
 else
