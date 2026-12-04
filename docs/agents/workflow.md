@@ -33,5 +33,3 @@
 - `docs/retrospectives/` — 要求/原型重大缺口复盘
 - `docs/skills/` — 反复失败后沉淀可复用 prompts
 - `docs/lessons/` — 反复失败或重要恢复后的持久教训
-
-两个通用审计 prompt 的用途：`multi-dimensional-audit-prompt.md` 用于多维度同时质询；`open-ended-audit-prompt.md` 用于标准 checklist 可能漏掉隐藏风险时。二者是通用默认，复制后 MUST 按本项目真实 owner docs、protected areas、verification model 定制。

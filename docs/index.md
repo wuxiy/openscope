@@ -13,7 +13,7 @@ This `docs/` tree is the durable memory and routing surface for `OpenScope`.
 This file is the top-level docs router.
 
 - `docs/index.md` owns navigation and directory responsibilities
-- `AGENTS.md` owns agent workflow rules and execution expectations
+- `AGENTS.md` is the root entry: it holds the must-read gate and routes execution rules to `docs/agents/`
 - `docs/design/` and `docs/architecture/` own the stable project attractor
 
 ## Read This First
@@ -21,13 +21,12 @@ This file is the top-level docs router.
 | If you need to...                                                    | Read this first                                     | Then read                                                                                                                                      |
 | -------------------------------------------------------------------- | --------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
 | Understand mandatory AI context and current project state            | `docs/context/README.md`                            | `docs/context/project-context.md`, `docs/context/ai-autonomy-policy.md`, `docs/context/codebase-map.md`                                        |
-| Understand the lightweight default development workflow              | `docs/process/application-development-workflow.md`  | `AGENTS.md`                                                                                                                                    |
+| Understand the lightweight default development workflow              | `docs/agents/workflow.md`                           | `docs/process/application-development-workflow.md`                                                                                             |
 | Choose the next AI-ready work item                                   | `docs/backlog/README.md`                            | `docs/context/ai-autonomy-policy.md`, active requirement and owner doc                                                                         |
 | Understand milestone-level progress and dependencies (when a roadmap exists) | `docs/backlog/00-roadmap-authoring-guide.md`     | `docs/backlog/implementation-roadmap.md`                                                                                                       |
 | Read raw PM, prototype, article, or card-set inputs                  | `docs/input/README.md`                              | the active file in `docs/input/`                                                                                                               |
-| Read explanatory methodology articles                                | `docs/articles/README.md`                           | the relevant article under `docs/articles/`                                                                                                    |
 | Clarify ambiguous requirements                                       | `docs/discussions/README.md`                        | `docs/requirements/00-requirement-synthesis-guide.md`                                                                                          |
-| Route a task before coding                                           | `AGENTS.md`                                         | `docs/skills/README.md`, the relevant owner doc, and `docs/plans/00-plan-authoring-and-execution-guide.md`                                     |
+| Route a task before coding                                           | `docs/agents/task-routing.md`                       | `docs/skills/README.md`, the relevant owner doc, and `docs/plans/00-plan-authoring-and-execution-guide.md`                                     |
 | Decide whether an existing skill applies                             | `docs/skills/README.md`                             | the relevant owner doc and active requirement                                                                                                  |
 | Understand the project goal and product shape                        | `docs/architecture/project-vision.md`               | `docs/design/app-overview.md`                                                                                                                  |
 | Understand the current app-layer baseline                            | `docs/design/app-overview.md`                       | `docs/design/feature-inventory.md`, `docs/design/roles-and-permissions.md`                                                                     |
@@ -35,7 +34,7 @@ This file is the top-level docs router.
 | Understand the global flow and state/domain/page mapping             | `docs/design/flow-overview.md`                      | the relevant domain doc under `docs/design/`                                                                                                   |
 | Understand the current technical baseline                            | `docs/architecture/system-baseline.md`              | `docs/architecture/module-boundaries.md`                                                                                                       |
 | Understand owner-doc precedence and source-of-truth boundaries       | `docs/context/source-of-truth-and-precedence.md`    | the relevant owner doc                                                                                                                         |
-| Start or review a non-trivial implementation                         | `AGENTS.md`                                         | `docs/skills/README.md`, `docs/plans/00-plan-authoring-and-execution-guide.md`, the active plan, and `docs/audits/00-audit-execution-guide.md` |
+| Start or review a non-trivial implementation                         | `docs/agents/planning-and-audit.md`                 | `docs/skills/README.md`, `docs/plans/00-plan-authoring-and-execution-guide.md`, the active plan, and `docs/audits/00-audit-execution-guide.md` |
 | Review audit workflows or required draft-review/closure-audit rules  | `docs/audits/00-audit-execution-guide.md`           | the relevant prompt in `docs/skills/`                                                                                                          |
 | Audit a business state machine for correctness and reachability      | `docs/skills/state-machine-business-review-prompt.md` | the owner doc that defines the state machine                                                                                                 |
 | Audit design docs as the app-layer behavior baseline                 | `docs/skills/design-doc-audit-prompt.md`            | `docs/design/README.md`, `docs/design/domain-design-guidelines.md` when present                                                                |
@@ -76,7 +75,7 @@ Use `docs/discussions/`, extra `docs/testing/` notes, `docs/skills/`, `docs/anal
 | If the task is...                       | Read this first                                       | Then decide                                                                                               |
 | --------------------------------------- | ----------------------------------------------------- | --------------------------------------------------------------------------------------------------------- |
 | unclear requirement                     | `docs/requirements/00-requirement-synthesis-guide.md` | whether a requirement file or discussion file is needed first                                             |
-| non-trivial implementation              | `AGENTS.md`                                           | which skills are needed per phase or item, then use `docs/plans/00-plan-authoring-and-execution-guide.md` |
+| non-trivial implementation              | `docs/agents/task-routing.md`                         | which skills are needed per phase or item, then use `docs/plans/00-plan-authoring-and-execution-guide.md` |
 | document, plan, or closure verification | `docs/skills/README.md`                               | which audit prompt or review skill applies                                                                |
 | repeated known method or review pattern | the relevant owner doc                                | whether an existing skill applies or a new one should be created                                          |
 
@@ -99,7 +98,7 @@ Skills select the work method. They do not replace requirements, design, archite
 - `docs/architecture/` - stable technical baseline and module-boundary docs
 - `docs/lessons/` - durable engineering lessons extracted from repeated issues and recoveries
 - `docs/references/` - stable lookup guides and maintenance aids
-- `docs/articles/` - outward-facing methodology and explanatory articles
+- `docs/articles/` - optional outward-facing methodology and explanatory articles; not created in this repo
 - `docs/examples/` - small copyable skeletons for dated working documents
 - `docs/plans/` - execution plans with closure criteria
 - `docs/audits/` - audit methods and optional stored audit records

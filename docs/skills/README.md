@@ -27,7 +27,7 @@ Without these customizations, a generic prompt lacks the project-specific memory
 Before choosing a skill:
 
 1. Read the relevant requirement and owner docs first.
-2. Classify the task type using `AGENTS.md`.
+2. Classify the task type using `docs/agents/task-routing.md`.
 3. Choose the skill by matching the work method, not just the business label.
 4. If multiple skills could fit, ask an independent subagent or reviewer to choose before implementation.
 5. If no existing skill clearly fits, record `Skill: none` and proceed with the normal docs-driven workflow.
@@ -88,7 +88,7 @@ Which goes where:
 | Framework-specific codegen recipes | Tool-native | Only useful during active coding, tool loads automatically |
 | Debug workflows for project-specific stack | Tool-native | Only useful during active debugging |
 | General development methodology | `docs/skills/` | Tool-neutral, applies regardless of environment |
-| Plan/closure audit prompts | `docs/skills/` | Required by AGENTS.md, must be discoverable by any reviewer |
+| Plan/closure audit prompts | `docs/skills/` | Required by `docs/agents/planning-and-audit.md`, must be discoverable by any reviewer |
 
 Keep routing through `AGENTS.md`, `docs/index.md`, and owner docs regardless of where a skill physically lives; skills select the work method, they do not replace owner-doc routing.
 

@@ -59,8 +59,6 @@ Rules:
 
 ## Protected Areas
 
-Fill these for the copied project.
-
 If this table still contains placeholders, AI must treat payment, auth/permissions, data deletion, database/model shape, deployment, and external integrations as `ask-first` or `blocked` until the table is replaced with real entries or explicit `none`.
 
 | Area                 | Rule       | Required Evidence |

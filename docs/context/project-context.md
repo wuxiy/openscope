@@ -17,6 +17,7 @@ This file is the AI entry point. The following `docs/context/` companions are re
 | `ai-autonomy-policy.md` | Before any task that changes code, model, or product behavior — autonomy levels, Protected Areas, reviewer availability |
 | `codebase-map.md` | When locating code, making cross-module changes, or entering an unfamiliar area — entry points, common change routes, fragile files |
 | `source-of-truth-and-precedence.md` | When facts conflict or it is unclear which doc is authoritative |
+| `conventions.md` | Before writing docs or code — mandatory language rule, comment policy, bug coverage |
 
 ## Project Identity
 
@@ -58,11 +59,11 @@ This file is the AI entry point. The following `docs/context/` companions are re
 
 - Required V0.1 runtime validation host: 内网共享开发机，地址由操作者经环境变量 `REMOTE_HOST`（`user@host`）提供；仓库不保存地址、密码、私钥或 key path。
 - SSH safety options: `BatchMode=yes`、`StrictHostKeyChecking=yes`、`ForwardAgent=no`；自动验证不得关闭 host-key 校验。
-- 2026-08-28 只读探测：x86_64 Linux、Java 21.0.11、Docker 29.5.3、Compose 5.1.4、Buildx 0.34.1（发行版与硬件规格已脱敏）。
-- 该主机是共享开发环境，有多个无关容器在运行（数量已脱敏）；V0.1 必须使用独立工作目录 `/root/workspace/openscope-v0.1`、依赖目录 `/root/workspace/openscope-v0.1/dependencies` 和 Compose project `openscope-v01`，不得把依赖散落在 `/root` 或 `/root/workspace` 根层，也不得停止、重建、清理或修改非 OpenScope 资源。
-- `127.0.0.1:3000` 和 `0.0.0.0:13000` 已占用；开发验证 profile 使用 `127.0.0.1:13001` 暴露 Grafana，OTLP 保持 `127.0.0.1:4317/4318`。每次运行前必须重新探测，冲突时 fail closed，不得抢占端口。
-- 根盘余量有限（数字已脱敏）、无 swap；远端 preflight 必须阻止低空间启动，不得自动执行 `docker system prune` 或删除既有镜像/volume。
-- Maven Central 可访问；Docker Hub Registry 直连超时，Buildx manifest inspect 同样超时。Phase 0 必须先建立可审计的镜像获取/manifest 解析路径，否则远端运行保持 blocked。
+- 2026-08-28 的只读探测快照（主机规格、运行容器数、端口占用、磁盘余量、上游连通性）见 `docs/audits/2026-08-28-0034-development-environment-readiness.md`。
+- 该主机是共享开发环境；V0.1 必须使用独立工作目录 `/root/workspace/openscope-v0.1`、依赖目录 `/root/workspace/openscope-v0.1/dependencies` 和 Compose project `openscope-v01`，不得把依赖散落在 `/root` 或 `/root/workspace` 根层，也不得停止、重建、清理或修改非 OpenScope 资源。
+- 开发验证 profile 使用 `127.0.0.1:13001` 暴露 Grafana，OTLP 保持 `127.0.0.1:4317/4318`。每次运行前必须重新探测端口，冲突时 fail closed，不得抢占端口。
+- 远端 preflight 必须阻止低空间启动，不得自动执行 `docker system prune` 或删除既有镜像/volume。
+- 镜像与 JDK 按 `distribution/bom.yaml` 的 tag@sha256 / SHA-256 获取，来源以 BOM 记录的 `source`（及 transport `mirror`）为准。
 
 以上为时间敏感环境事实，实施和验收必须重新采集并在 `docs/testing/` 记录，不得从本段直接推断当次环境通过。
 

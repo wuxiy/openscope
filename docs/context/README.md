@@ -8,11 +8,12 @@ This directory is intentionally small. It exists because important project rules
 
 ## Read These First
 
-1. `project-context.md`
-2. `ai-autonomy-policy.md`
-3. `codebase-map.md`
-4. `source-of-truth-and-precedence.md`
-5. `conventions.md`
+`project-context.md` is the entry point and is read for every task. Its Companion Context Files table routes the rest on demand:
+
+- `ai-autonomy-policy.md` — before any task that changes code, model, or product behavior
+- `codebase-map.md` — when locating code, making cross-module changes, or entering an unfamiliar area
+- `source-of-truth-and-precedence.md` — when facts conflict or it is unclear which doc is authoritative
+- `conventions.md` — before writing docs or code
 
 ## What Belongs Here
 

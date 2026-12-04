@@ -93,7 +93,7 @@ Before setting `Plan Status: completed`, do all of the following:
 5. Run the real verification commands for the repo. For plans whose primary result surface is visual, behavioral, or UX-driven, customize the verification gates with explicit justification in the plan.
 6. **Scoped verification is not full verification.** If a scoped command (e.g. affected-modules-only build) was used instead of the full verification suite, note "verification scope limited" explicitly in the plan and evaluate residual risk. A scoped pass cannot be reported as full green.
 7. Perform an independent closure audit by an independent subagent or reviewer.
-8. If the plan used a solo cold-replay fallback (see `AGENTS.md` Reviewer-Availability Fallback), the closure record MUST state it was used and confirm the cold-replay self-check was performed against the plan, affected docs, the actual diff, and real verification commands.
+8. If the plan used a solo cold-replay fallback (see `docs/agents/planning-and-audit.md` Reviewer-Availability Fallback), the closure record MUST state it was used and confirm the cold-replay self-check was performed against the plan, affected docs, the actual diff, and real verification commands.
 
 **Full closure** (multi-session, multi-module, or high-risk plans — add these):
 

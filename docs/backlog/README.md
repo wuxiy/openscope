@@ -27,7 +27,7 @@ The backlog is not a replacement for requirements, owner docs, or plans. It only
 - protected areas are configured in `docs/context/ai-autonomy-policy.md`
 - planning triggers were checked
 
-`Plan: none` is valid only when the item clearly qualifies for the no-plan path in `docs/plans/00-plan-authoring-and-execution-guide.md`. If a plan is required, set AI autonomy to `plan-first` until the plan audit passes.
+`Plan: none` is valid only when the item clearly qualifies for the no-plan path in `docs/agents/planning-and-audit.md`. If a plan is required, set AI autonomy to `plan-first` until the plan audit passes.
 
 Agents may downgrade stale rows from `ready` to `needs-*` or `blocked` with evidence. Agents must not upgrade rows to `ready`, change autonomy to `implement`, or clear blockers without human confirmation or human-approved owner-doc evidence.
 

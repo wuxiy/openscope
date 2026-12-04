@@ -87,7 +87,7 @@ Generic methodology, guides, prompt templates, and examples. They work the momen
 | **Directory README / index** | `docs/{context,process,input,requirements,design,architecture,plans,audits,bugs,retrospectives,discussions,analysis,references,skills}/README.md`, `docs/{logs,testing}/index.md` | 12 |
 | **Authoring guides** (`00-*-guide.md`) | plan authoring, log writing, bug-fix note, audit execution, testing note, requirement synthesis, input processing, discussion writing, retrospective writing | 9 |
 | **Methodology guides** | `docs/references/{implementation-guide, playwright-e2e-guide, document-naming-and-timeliness, maintenance-checklist, age-files-guide}.md`, `docs/architecture/{api-response-conventions, integration-and-transaction-patterns}.md`, `docs/context/{README, conventions, source-of-truth-and-precedence}.md` | 11 |
-| **Audit / diagnostic prompts** (`docs/skills/*.md`) | 16 reusable audit/diagnosis prompt templates. Usable as-is; customize when a specific audit context repeats (see `AGENTS.md` Skill Usage Rule). | 16 |
+| **Audit / diagnostic prompts** (`docs/skills/*.md`) | 16 reusable audit/diagnosis prompt templates. Usable as-is; customize when a specific audit context repeats (see `docs/agents/task-routing.md` Skill Usage Rule). | 16 |
 | **Format examples** (`docs/examples/*.md`) | Dated examples of a requirement, discussion, plan, document-audit, retrospective, plus a complete small-app walkthrough. Reference only. | 7 |
 | **Empty-layer placeholders** | `docs/{analysis,archive,lessons}/README.md` | 3 |
 

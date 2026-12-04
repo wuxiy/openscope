@@ -46,13 +46,7 @@ Independent draft review and closure audit are not optional for created plans.
 
 ## Stage 0 - Read Context
 
-Before non-trivial work, read:
-
-- `docs/context/project-context.md`
-- `docs/context/ai-autonomy-policy.md`
-- `docs/context/codebase-map.md`
-- `docs/context/source-of-truth-and-precedence.md`
-- `docs/context/conventions.md`
+Read `docs/context/project-context.md` first; its Companion Context Files table routes the rest on demand (`ai-autonomy-policy.md` before any code or behavior change, `codebase-map.md` when locating code, `source-of-truth-and-precedence.md` when facts conflict, `conventions.md` before writing docs or code).
 
 If these files are empty or stale, update factual context before relying on the rest of the workflow. AI may make rules stricter, but must not loosen autonomy, remove blockers, mark stale docs fresh, or downgrade protected areas without human confirmation or human-approved owner-doc evidence.
 
