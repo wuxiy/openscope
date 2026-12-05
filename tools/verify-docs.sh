@@ -72,5 +72,72 @@ else
   echo "  ok acceptance checklist is not claiming accepted closure"
 fi
 
+# --- BOM single-version authority (docs must not contradict distribution/bom.yaml) ---
+
+bom_version() { # key -> prints tag (java-agent uses version:), v-prefix stripped
+  awk -v k="^  $1:" '$0 ~ k {on=1} on && (/^    tag:/ || /^    version:/) {sub(/^[^:]*: */,""); sub(/^v/,""); print; exit}' distribution/bom.yaml
+}
+
+plan_version() { # key -> tag from resolve-bom.sh plan()
+  grep -E "^[[:space:]]+$1\)" tools/resolve-bom.sh | head -n 1 | sed -E 's/.*\|([A-Za-z0-9._-]+)".*/\1/' || true
+}
+
+echo "[verify-docs] BOM single-version authority:"
+for key in otelcol-contrib prometheus tempo loki grafana query-curl java-agent; do
+  bt="$(bom_version "$key")"
+  pt="$(plan_version "$key")"
+  if [ -n "$pt" ] && [ "${pt#v}" != "${bt#v}" ]; then
+    echo "  FAIL resolve-bom.sh plan() $key tag '$pt' != bom.yaml '$bt'"
+    fail=1
+  fi
+done
+for key in OTELCOL PROMETHEUS TEMPO LOKI GRAFANA; do
+  case "$key" in OTELCOL) bomkey="otelcol-contrib" ;; *) bomkey="$(printf '%s' "$key" | tr '[:upper:]' '[:lower:]')" ;; esac
+  lk="$(bom_version "$bomkey")"
+  ev="$(grep -E "^OPEN_SCOPE_BOM_${key}=" distribution/standalone/.env.example | head -n 1 | cut -d= -f2 || true)"
+  if [ -n "$ev" ] && [ "${lk#v}" != "${ev#v}" ]; then
+    echo "  FAIL .env.example OPEN_SCOPE_BOM_${key}='${ev}' != bom.yaml '${lk}'"
+    fail=1
+  fi
+done
+bad_image=0
+while IFS= read -r img; do
+  [ -n "$img" ] || continue
+  printf '%s\n' "$img" | grep -qE '^[[:space:]]*image: [^:]+:\$\{OPEN_SCOPE_BOM_[A-Z]+\}@\$\{OPEN_SCOPE_BOM_[A-Z]+_DIGEST\}[[:space:]]*$' \
+    || { echo "  FAIL compose image not BOM-injected: $img"; bad_image=1; }
+done < <(grep -E '^[[:space:]]*image:' distribution/standalone/docker-compose.yml || true)
+[ "$bad_image" -eq 0 ] && echo "  ok compose images are BOM-injected"
+
+# doc "label version" pairs must match the BOM (README / project-context / system-baseline)
+docver_fail=0
+check_doc_versions() { # file
+  local f="$1" pair label version hit bt
+  while IFS= read -r pair; do
+    [ -n "$pair" ] || continue
+    version="$(printf '%s\n' "$pair" | grep -oE '[0-9]+\.[0-9]+\.[0-9]+$' | head -n 1)"
+    label="$(printf '%s\n' "$pair" | sed -E 's/[^a-z0-9]+v?[0-9]+\.[0-9]+\.[0-9]+$//')"
+    [ -n "$version" ] && [ -n "$label" ] || continue
+    hit=""
+    case "$label" in
+      *prometheus*) hit="prometheus" ;;
+      *tempo*)      hit="tempo" ;;
+      *loki*)       hit="loki" ;;
+      *grafana*)    hit="grafana" ;;
+      *collector*)  hit="otelcol-contrib" ;;
+      *javaagent*|*agent*) hit="java-agent" ;;
+    esac
+    [ -n "$hit" ] || continue
+    bt="$(bom_version "$hit")"
+    if [ -n "$bt" ] && [ "${version#v}" != "$bt" ]; then
+      echo "  FAIL $f: '$label ${version}' contradicts bom.yaml ($hit -> ${bt})"
+      fail=1; docver_fail=1
+    fi
+  done < <(grep -oiE '[a-z][a-z-]*[^a-z0-9]{1,6}v?[0-9]+\.[0-9]+\.[0-9]+' "$f" | tr '[:upper:]' '[:lower:]' || true)
+}
+for df in README.md docs/context/project-context.md docs/architecture/system-baseline.md; do
+  check_doc_versions "$df"
+done
+[ "$docver_fail" -eq 0 ] && echo "  ok README/project-context/system-baseline contain no BOM-contradicting versions"
+
 if [ "$fail" -eq 0 ]; then echo "[verify-docs] PASSED"; else echo "[verify-docs] FAILED"; fi
 exit "$fail"

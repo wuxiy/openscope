@@ -1,0 +1,36 @@
+name: ci
+
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+
+jobs:
+  static:
+    name: Static checks (docs, BOM, links, compose)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Shell syntax
+        run: |
+          bash -n tools/*.sh cli/openscope
+          ./tools/verify-docs.sh
+          ./tools/resolve-bom.sh --check
+          ./tools/verify-links.sh
+      - name: Compose render
+        run: |
+          docker compose --env-file distribution/standalone/.env.example \
+            -f distribution/standalone/docker-compose.yml config --quiet
+
+  build:
+    name: Maven build (examples/springboot-simple)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+          cache: maven
+      - name: Verify
+        run: ./mvnw -q -pl examples/springboot-simple -am verify
