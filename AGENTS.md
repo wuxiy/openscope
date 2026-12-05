@@ -19,7 +19,7 @@
 | 定位代码、跨模块改动、进入陌生区域 | [codebase-map](docs/context/codebase-map.md) | 仓库地图、常见变更路由、脆弱文件 |
 | 事实冲突或归属不明 | [source-of-truth](docs/context/source-of-truth-and-precedence.md) | 哪个产物回答哪个问题 |
 | 写文档或代码之前 | [conventions](docs/context/conventions.md) | 语言规则（强制）、注释政策、bug 覆盖 |
-| 每个编码任务开始前 | [task-routing](docs/agents/task-routing.md) | 任务分类、路由步骤、Skill Usage Rule |
+| 每个编码任务开始前 | [task-routing](docs/agents/task-routing.md) | 任务分类、路由步骤、方法沉淀规则 |
 | 执行工作流或输入有歧义 | [workflow](docs/agents/workflow.md) | Default Workflow、File-in/File-out |
 | 判断是否需要 plan、做 plan 审计 | [planning-and-audit](docs/agents/planning-and-audit.md) | Planning Triggers、No-Plan Path、cold replay、audit 规则 |
 | 完成有意义的代码变更后 | [docs-maintenance](docs/agents/docs-structure-and-maintenance.md) | dev log 与 owner doc 同步、经验沉淀阶梯 |

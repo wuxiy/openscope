@@ -37,7 +37,7 @@ This file is the AI entry point. The following `docs/context/` companions are re
 - Frontend stack: none（V1 无自研前端，可视化统一走 Grafana Provisioning）
 - Backend stack: **V0.1 已实施、完整机器验收通过**——Java 21 / Spring Boot 示例（examples/springboot-simple）+ OTel Java Agent 2.31.1（零侵入接入）；数据平面 opentelemetry-collector-contrib 0.159.0；后端 Prometheus v3.14.0（原生 OTLP Receiver）+ Grafana Tempo 3.0.3 + Loki 3.7.6（原生 OTLP 端点）+ Grafana 13.2.0；部署 standalone docker-compose
 - Database/model source: none（不自研存储；组件版本权威 = Distribution BOM `distribution/bom.yaml`，见《OpenScope-技术架构》§20；仓库结构权威 = 《OpenScope-技术架构》§22）
-- 自研件：`examples/springboot-simple`（ProbeController ok/fail/sensitive 三端点）、`cli/openscope`（start/stop/status/doctor/version）、`tools/{resolve-bom,verify-docs,verify-v0.1,verify-v0.1-remote}.sh`、`distribution/standalone`（compose+config+env 模板）、`grafana/provisioning`（三 datasource + dashboard）
+- 自研件：`examples/springboot-simple`（ProbeController ok/fail/sensitive 三端点）、`cli/openscope`（start/stop/status/doctor/version）、`tools/{resolve-bom,verify-docs,verify-links,verify-v0.1,verify-v0.1-remote}.sh`、`distribution/standalone`（compose+config+env 模板）、`grafana/provisioning`（三 datasource + dashboard）
 
 ## Verification Commands
 
@@ -75,7 +75,7 @@ Mark only the optional layers this project actually maintains.
 - [ ] `docs/discussions/`
 - [x] `docs/audits/`
 - [x] `docs/testing/`
-- [x] `docs/skills/`
+- [ ] `docs/skills/`
 - [x] `docs/analysis/`
 - [ ] `docs/retrospectives/`
 - [ ] `docs/lessons/`

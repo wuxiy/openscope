@@ -20,7 +20,7 @@ Keep it current enough to route common work. Do not turn it into a full architec
 | CLI            | `cli/openscope` | start/stop/status/doctor/version，BOM 注入 + C5 密码 gate | 2026-08-28 | high |
 | 示例应用        | `examples/springboot-simple/` | Java 21 + OTel Java Agent 接入，ok/fail/sensitive 三端点 | 2026-08-28 | high |
 | Grafana 资产    | `grafana/provisioning/{datasources,dashboards}/` + `grafana/dashboards/` | 三 datasource UID 固定 + OpenScope Overview | 2026-08-28 | high |
-| 验证工具链      | `tools/{verify-docs,resolve-bom,verify-v0.1,verify-v0.1-remote}.sh` | 静态/BOM/三信号独立脱敏/RED+Grafana/远端隔离验收 | 2026-08-29 | high |
+| 验证工具链      | `tools/{verify-docs,verify-links,resolve-bom,verify-v0.1,verify-v0.1-remote}.sh` | 静态（文档/BOM 一致性/引用完整性）/三信号独立脱敏/RED+Grafana/远端隔离验收 | 2026-12-05 | high |
 | 引擎入口       | `tools/mission-driver.sh` | AGE mission 执行引擎 shim | 2026-08-27 | high |
 | Mission 定义    | `missions/{base,demo,onboarding}.json` | extends 关系：onboarding→base | 2026-08-27 | high |
 

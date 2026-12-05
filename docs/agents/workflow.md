@@ -14,7 +14,7 @@
 2. 需要时在 `docs/discussions/` 澄清歧义
 3. 在 `docs/requirements/` 综合出 implementation-ready requirement
 4. 稳定设计分流：应用层 → `docs/design/`，技术层 → `docs/architecture/`，两侧互相引用
-5. 路由任务并挑选候选 reusable skills（见 `task-routing.md`）
+5. 路由任务（见 `task-routing.md`）
 6. 触发 planning 条件时编写/更新 plan（判定见 `planning-and-audit.md`）
 7. implementation 前 audit plan
 8. 实现最小完整切片
@@ -24,4 +24,4 @@
 
 原型与实现出现实质性分歧时，把原因记入 `docs/retrospectives/`，不允许悄悄翻篇。
 
-可选层（audits/testing/skills/lessons/retrospectives 等）的目录职责见 `docs/index.md` Directory Roles。
+可选层（audits/testing/lessons/retrospectives 等）的目录职责见 `docs/index.md` Directory Roles。

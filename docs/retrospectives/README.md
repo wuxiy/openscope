@@ -2,7 +2,6 @@
 
 Use this directory for post-implementation gap analysis and process improvements.
 
-Start with `00-retrospective-writing-guide.md`.
 
 Recommended filenames:
 

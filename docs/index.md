@@ -10,95 +10,50 @@ This `docs/` tree is the durable memory and routing surface for `OpenScope`.
 
 ## Routing Authority
 
-This file is the top-level docs router.
-
 - `docs/index.md` owns navigation and directory responsibilities
 - `AGENTS.md` is the root entry: it holds the must-read gate and routes execution rules to `docs/agents/`
 - `docs/design/` and `docs/architecture/` own the stable project attractor
 
 ## Read This First
 
-| If you need to...                                                    | Read this first                                     | Then read                                                                                                                                      |
-| -------------------------------------------------------------------- | --------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
-| Understand mandatory AI context and current project state            | `docs/context/project-context.md`                   | its Companion Context Files table                                                                                                              |
-| Understand the lightweight default development workflow              | `docs/agents/workflow.md`                           |                                                                                                                                                |
-| Choose the next AI-ready work item                                   | `docs/backlog/README.md`                            | `docs/context/ai-autonomy-policy.md`, active requirement and owner doc                                                                         |
-| Understand milestone-level progress and dependencies (when a roadmap exists) | `docs/backlog/00-roadmap-authoring-guide.md`     | `docs/backlog/implementation-roadmap.md`                                                                                                       |
-| Read raw PM, prototype, article, or card-set inputs                  | `docs/input/README.md`                              | the active file in `docs/input/`                                                                                                               |
-| Clarify ambiguous requirements                                       | `docs/discussions/README.md`                        | `docs/requirements/00-requirement-synthesis-guide.md`                                                                                          |
-| Route a task before coding                                           | `docs/agents/task-routing.md`                       | `docs/skills/README.md`, the relevant owner doc, and `docs/plans/00-plan-authoring-and-execution-guide.md`                                     |
-| Decide whether an existing skill applies                             | `docs/skills/README.md`                             | the relevant owner doc and active requirement                                                                                                  |
-| Understand the project goal and product shape                        | `docs/architecture/project-vision.md`               | `docs/design/app-overview.md`                                                                                                                  |
-| Understand the current app-layer baseline                            | `docs/design/app-overview.md`                       | `docs/design/feature-inventory.md`, `docs/design/roles-and-permissions.md`                                                                     |
-| Understand which domain doc owns a concept (multi-domain projects)   | `docs/design/domain-design-guidelines.md`           | the relevant domain doc under `docs/design/`                                                                                                   |
-| Understand the global flow and state/domain/page mapping             | `docs/design/flow-overview.md`                      | the relevant domain doc under `docs/design/`                                                                                                   |
-| Understand the current technical baseline                            | `docs/architecture/system-baseline.md`              | `docs/architecture/module-boundaries.md`                                                                                                       |
-| Understand owner-doc precedence and source-of-truth boundaries       | `docs/context/source-of-truth-and-precedence.md`    | the relevant owner doc                                                                                                                         |
-| Start or review a non-trivial implementation                         | `docs/agents/planning-and-audit.md`                 | `docs/skills/README.md`, `docs/plans/00-plan-authoring-and-execution-guide.md`, the active plan, and `docs/audits/00-audit-execution-guide.md` |
-| Review audit workflows or required draft-review/closure-audit rules  | `docs/audits/00-audit-execution-guide.md`           | the relevant prompt in `docs/skills/`                                                                                                          |
-| Audit a business state machine for correctness and reachability      | `docs/skills/state-machine-business-review-prompt.md` | the owner doc that defines the state machine                                                                                                 |
-| Audit design docs as the app-layer behavior baseline                 | `docs/skills/design-doc-audit-prompt.md`            | `docs/design/README.md`, `docs/design/domain-design-guidelines.md` when present                                                                |
-| Understand which docs should use dated filenames versus stable names | `docs/references/document-naming-and-timeliness.md` | the relevant guide in the target directory                                                                                                     |
-| Quickly copy a recommended filename pattern for a new dated document | `docs/references/document-naming-and-timeliness.md` | the `Quick Copy Set` section                                                                                                                   |
-| Copy a ready-made dated document skeleton                            | `docs/examples/README.md`                           | rename the closest `.example.md` file                                                                                                          |
-| See one realistic small feature walkthrough                          | `docs/examples/complete-small-app-walkthrough.md`   | then copy the closest skeleton from `docs/examples/`                                                                                           |
-| Check what docs must be updated after a change                       | `docs/agents/docs-structure-and-maintenance.md`     | the most relevant file in `docs/design/` or `docs/architecture/`                                                                               |
-| Review recent implementation history                                 | `docs/logs/index.md`                                | the latest dated log file                                                                                                                      |
-| Look up a past subtle regression                                     | `docs/bugs/00-bug-fix-note-writing-guide.md`        | the relevant file in `docs/bugs/`                                                                                                              |
-| Record or review exploratory/manual testing                          | `docs/testing/index.md`                             | the relevant dated test note                                                                                                                   |
-| Check the latest known-good verification state                       | `docs/testing/known-good-baselines.md`              | latest dated testing or log note                                                                                                               |
-| Review tradeoffs or open design investigations                       | `docs/analysis/README.md`                           | the relevant analysis note                                                                                                                     |
-| Review durable reusable engineering lessons                          | `docs/lessons/README.md`                            | the relevant numbered lesson                                                                                                                   |
-| Read implementation-ready requirements                               | `docs/requirements/README.md`                       | the active requirement file                                                                                                                    |
-| Review why a landed result still missed expectation                  | `docs/retrospectives/README.md`                     | the relevant retrospective note                                                                                                                |
-
-## Skill Routing
-
-Skills live in `docs/skills/`; routing and usage rules are owned by `docs/agents/task-routing.md`.
-
-Skills select the work method. They do not replace requirements, design, architecture, or owner-doc routing.
+| If you need to...                                    | Read this first                                     | Then read                                        |
+| ---------------------------------------------------- | --------------------------------------------------- | ------------------------------------------------ |
+| Understand mandatory AI context and current state    | `docs/context/project-context.md`                   | its Companion Context Files table                |
+| Understand the lightweight default workflow          | `docs/agents/workflow.md`                           |                                                  |
+| Choose the next AI-ready work item                   | `docs/backlog/README.md`                            | `docs/context/ai-autonomy-policy.md`             |
+| Author or update a roadmap the mission engine consumes | `docs/backlog/00-roadmap-authoring-guide.md`      | the mission's `roadmapPath` file                 |
+| Understand the project goal and product shape        | `docs/architecture/project-vision.md`               | root 《项目架构》                                 |
+| Understand the current technical baseline            | `docs/architecture/system-baseline.md`              | `docs/architecture/module-boundaries.md`         |
+| Understand owner-doc precedence                      | `docs/context/source-of-truth-and-precedence.md`    | the relevant owner doc                           |
+| Start or review a non-trivial implementation         | `docs/agents/planning-and-audit.md`                 | `docs/plans/00-plan-authoring-and-execution-guide.md` |
+| Check which docs must be updated after a change      | `docs/agents/docs-structure-and-maintenance.md`     | the most relevant owner doc                      |
+| Decide dated vs stable filenames                     | `docs/references/document-naming-and-timeliness.md` |                                                  |
+| Review recent implementation history                 | the latest dated log under `docs/logs/2026/`        |                                                  |
+| Record or review exploratory/manual testing          | the relevant dated note under `docs/testing/2026/`  | `docs/testing/known-good-baselines.md`           |
+| Read implementation-ready requirements               | `docs/requirements/`                                 | the active requirement file                      |
+| Review tradeoffs or open design investigations       | the relevant note under `docs/analysis/`             |                                                  |
 
 ## Directory Roles
 
 - `docs/agents/` - agent 执行规则层：task routing、workflow、planning & audit、docs maintenance（根入口 AGENTS.md）
 - `docs/context/` - mandatory AI context, owner precedence, and project-wide conventions
-- `docs/backlog/` - prioritized candidate work, AI-ready next actions, and an optional roadmap when milestone-level progress is needed
+- `docs/backlog/` - prioritized candidate work and AI-ready next actions
 - `docs/input/` - raw external inputs and copied source material
-- `docs/discussions/` - optional requirement clarification and unresolved question records
+- `docs/discussions/` - optional requirement clarification records
 - `docs/requirements/` - synthesized implementation-ready requirement docs
-- `docs/design/` - stable app-layer feature and business-flow owner docs
-- `docs/architecture/` - stable technical baseline and module-boundary docs
 - `docs/lessons/` - durable engineering lessons extracted from repeated issues and recoveries
-- `docs/references/` - stable lookup guides and maintenance aids
-- `docs/examples/` - small copyable skeletons for dated working documents
-- `docs/plans/` - execution plans with closure criteria
-- `docs/audits/` - audit methods and optional stored audit records
-- `docs/skills/` - optional reusable AI prompts and audit/review playbooks
+- `docs/references/` - stable lookup guides
+- `docs/plans/` - execution plans with closure criteria（格式权威 `00-plan-authoring-and-execution-guide.md`）
+- `docs/audits/` - stored audit records
+- `docs/skills/` - 仅保留说明存根（无技能提示词库，见该目录 README）
 - `docs/logs/` - dated implementation memory
-- `docs/testing/` - optional exploratory and manual testing notes
+- `docs/testing/` - exploratory and manual testing notes
 - `docs/bugs/` - complex regression history and root-cause notes
-- `docs/analysis/` - optional investigations, comparisons, and design tradeoffs
-- `docs/retrospectives/` - optional post-delivery gap analysis and process improvements
-- `docs/archive/` - inactive documents moved here by human decision; kept for historical reference
-
-## Core Principle
-
-Use files for durable truth.
-
-- input captures where requirements came from
-- context captures mandatory project rules and source-of-truth precedence
-- backlog captures prioritized next actions and autonomy labels
-- discussions capture what was unclear
-- requirements capture what should be built
-- design and architecture capture what must stay true
-- source-of-truth precedence tells which artifact wins for each question
-- plans capture how a non-trivial slice will be closed
-- audits capture how claims were challenged
-- logs, tests, and bug notes preserve proof and memory
-- retrospectives explain why the last iteration still missed the mark
+- `docs/analysis/` - investigations, comparisons, and design tradeoffs
+- `docs/retrospectives/` - post-delivery gap analysis
+- `docs/archive/` - inactive documents moved here by human decision
 
 ## Naming Rule
 
-- stable owner docs keep stable names
-- time-sensitive records should usually include dates
+- stable owner docs keep stable names; time-sensitive records carry dates
 - see `docs/references/document-naming-and-timeliness.md`

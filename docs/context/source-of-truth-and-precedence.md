@@ -73,13 +73,13 @@ Support sources:
 
 Primary source:
 
-- `docs/skills/`
+- mechanized checks in `tools/` and `.github/workflows/`
 - `docs/lessons/`
 
 Rule:
 
-- use `docs/skills/` for reusable prompts and playbooks
-- use `docs/lessons/` for reusable engineering lessons and cautionary patterns
+- a recurring failure mode is converted into a check (`tools/verify-docs.sh`, `tools/verify-links.sh`, CI) before any prose is written
+- use `docs/lessons/` for reusable engineering lessons and cautionary patterns that cannot be mechanized
 
 ## Conflict Resolution
 

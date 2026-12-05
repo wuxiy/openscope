@@ -38,8 +38,10 @@ Verification 完全通过（full green）时：在 log entry 和 git commit mess
 
 同一错误模式反复出现时，按顺序升级处置，不许停留在 prose 教训：
 
-1. **沉淀审计资产**：提升为 reusable audit prompt / checklist / review playbook（进 `docs/skills/` 或 `docs/audits/`）
-2. **机械化拦截**：仍然复发则评估 heuristic script、static check、lint rule、CI guard、codemod，按项目真实约定调整误报容忍度
+1. **机械化拦截优先**：直接评估 heuristic script、static check、lint rule、CI guard、codemod，按项目真实约定调整误报容忍度（示例：本仓库的 `verify-links.sh`、BOM 一致性检查、CI digest 可部署性检查均由此而来）
+2. **仍无法机械化**：才沉淀为 `docs/audits/` 中的审计记录或检查清单，供人工复查
+
+不新增通用方法提示词（见 `docs/skills/README.md`）。
 
 ## Archive Rule
 
