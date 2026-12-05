@@ -9,7 +9,7 @@
 ## 环境事实
 
 - 包管理器/构建：**Maven**（Java，非 npm）；构建命令 `./mvnw -q -pl examples/springboot-simple -am verify`
-- 静态自检：`./tools/verify-docs.sh`、`./tools/resolve-bom.sh --check`；运行时与集成验收命令见 project-context 的 Verification Commands
+- 静态自检：`./tools/verify-docs.sh`、`./tools/resolve-bom.sh --check`、`./tools/verify-links.sh`；运行时与集成验收命令见 project-context 的 Verification Commands
 
 ## 按需加载
 

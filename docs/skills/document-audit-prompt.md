@@ -3,7 +3,7 @@
 Use this prompt when auditing requirement and design documents before implementation.
 
 ```text
-Read `AGENTS.md`, `docs/index.md`, `docs/process/application-development-workflow.md`, the active files under `docs/input/`, `docs/requirements/`, `docs/design/`, and `docs/architecture/`.
+Read `AGENTS.md`, `docs/index.md`, the active files under `docs/input/`, `docs/requirements/`, `docs/design/`, and `docs/architecture/`.
 
 Audit the current document baseline for an app-layer implementation task.
 

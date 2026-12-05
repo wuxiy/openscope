@@ -78,12 +78,6 @@ Protected-area rule meanings:
 - `plan-first` - AI may draft the plan, but implementation requires plan audit plus the required evidence in the table. If reviewer availability is `none`, implementation stays blocked.
 - `research-only` or `blocked` - AI may not change product behavior.
 
-## Backlog Selection Rule
-
-If the user asks AI to continue work without naming a task, choose the highest-priority item in `docs/backlog/README.md` whose autonomy is `implement` and whose blockers are `none`.
-
-Before implementing the selected item, re-check planning triggers. `Plan: none` does not waive the plan guide.
-
 Direct user requests for local low-risk edits do not require a backlog row, but they still must satisfy the no-plan path and verification rules.
 
-If no safe `implement` item exists, summarize the top blocked, `plan-first`, or `ask-first` item and ask for a decision.
+Backlog selection rules live in `docs/backlog/README.md`.

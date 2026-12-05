@@ -20,8 +20,8 @@ This file is the top-level docs router.
 
 | If you need to...                                                    | Read this first                                     | Then read                                                                                                                                      |
 | -------------------------------------------------------------------- | --------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
-| Understand mandatory AI context and current project state            | `docs/context/README.md`                            | `docs/context/project-context.md`, `docs/context/ai-autonomy-policy.md`, `docs/context/codebase-map.md`                                        |
-| Understand the lightweight default development workflow              | `docs/agents/workflow.md`                           | `docs/process/application-development-workflow.md`                                                                                             |
+| Understand mandatory AI context and current project state            | `docs/context/project-context.md`                   | its Companion Context Files table                                                                                                              |
+| Understand the lightweight default development workflow              | `docs/agents/workflow.md`                           |                                                                                                                                                |
 | Choose the next AI-ready work item                                   | `docs/backlog/README.md`                            | `docs/context/ai-autonomy-policy.md`, active requirement and owner doc                                                                         |
 | Understand milestone-level progress and dependencies (when a roadmap exists) | `docs/backlog/00-roadmap-authoring-guide.md`     | `docs/backlog/implementation-roadmap.md`                                                                                                       |
 | Read raw PM, prototype, article, or card-set inputs                  | `docs/input/README.md`                              | the active file in `docs/input/`                                                                                                               |
@@ -42,8 +42,7 @@ This file is the top-level docs router.
 | Quickly copy a recommended filename pattern for a new dated document | `docs/references/document-naming-and-timeliness.md` | the `Quick Copy Set` section                                                                                                                   |
 | Copy a ready-made dated document skeleton                            | `docs/examples/README.md`                           | rename the closest `.example.md` file                                                                                                          |
 | See one realistic small feature walkthrough                          | `docs/examples/complete-small-app-walkthrough.md`   | then copy the closest skeleton from `docs/examples/`                                                                                           |
-| Diagnose e2e test failures (Playwright)                              | `docs/references/playwright-e2e-guide.md`           | `playwright.config.ts`                                                                                                                         |
-| Check what docs must be updated after a change                       | `docs/references/maintenance-checklist.md`          | the most relevant file in `docs/design/` or `docs/architecture/`                                                                               |
+| Check what docs must be updated after a change                       | `docs/agents/docs-structure-and-maintenance.md`     | the most relevant file in `docs/design/` or `docs/architecture/`                                                                               |
 | Review recent implementation history                                 | `docs/logs/index.md`                                | the latest dated log file                                                                                                                      |
 | Look up a past subtle regression                                     | `docs/bugs/00-bug-fix-note-writing-guide.md`        | the relevant file in `docs/bugs/`                                                                                                              |
 | Record or review exploratory/manual testing                          | `docs/testing/index.md`                             | the relevant dated test note                                                                                                                   |
@@ -53,42 +52,15 @@ This file is the top-level docs router.
 | Read implementation-ready requirements                               | `docs/requirements/README.md`                       | the active requirement file                                                                                                                    |
 | Review why a landed result still missed expectation                  | `docs/retrospectives/README.md`                     | the relevant retrospective note                                                                                                                |
 
-## Recommended Default Path
-
-For most small and medium projects, the default path is:
-
-1. `docs/context/`
-2. `docs/backlog/` when choosing work
-3. `docs/input/`
-4. `docs/requirements/`
-5. `docs/design/` and `docs/architecture/`
-6. route the task and select candidate reusable skills
-7. `docs/plans/` when planning triggers apply
-8. `docs/audits/` for audit workflow guidance or stored non-trivial audit records
-9. `docs/logs/`
-10. `docs/bugs/` when needed
-
-Use `docs/discussions/`, extra `docs/testing/` notes, `docs/skills/`, `docs/analysis/`, and `docs/retrospectives/` only when the task complexity or ambiguity justifies them.
-
 ## Skill Routing
 
-| If the task is...                       | Read this first                                       | Then decide                                                                                               |
-| --------------------------------------- | ----------------------------------------------------- | --------------------------------------------------------------------------------------------------------- |
-| unclear requirement                     | `docs/requirements/00-requirement-synthesis-guide.md` | whether a requirement file or discussion file is needed first                                             |
-| non-trivial implementation              | `docs/agents/task-routing.md`                         | which skills are needed per phase or item, then use `docs/plans/00-plan-authoring-and-execution-guide.md` |
-| document, plan, or closure verification | `docs/skills/README.md`                               | which audit prompt or review skill applies                                                                |
-| repeated known method or review pattern | the relevant owner doc                                | whether an existing skill applies or a new one should be created                                          |
+Skills live in `docs/skills/`; routing and usage rules are owned by `docs/agents/task-routing.md`.
 
 Skills select the work method. They do not replace requirements, design, architecture, or owner-doc routing.
-
-## Domain Quick-Reference (Optional)
-
-本项目单域（可观测性发行版），无多域路由需求，此段按模板指引移除。变更路由见 `docs/context/codebase-map.md` Common Change Routes。
 
 ## Directory Roles
 
 - `docs/agents/` - agent 执行规则层：task routing、workflow、planning & audit、docs maintenance（根入口 AGENTS.md）
-- `docs/process/` - workflow and operating process documents
 - `docs/context/` - mandatory AI context, owner precedence, and project-wide conventions
 - `docs/backlog/` - prioritized candidate work, AI-ready next actions, and an optional roadmap when milestone-level progress is needed
 - `docs/input/` - raw external inputs and copied source material
@@ -98,7 +70,6 @@ Skills select the work method. They do not replace requirements, design, archite
 - `docs/architecture/` - stable technical baseline and module-boundary docs
 - `docs/lessons/` - durable engineering lessons extracted from repeated issues and recoveries
 - `docs/references/` - stable lookup guides and maintenance aids
-- `docs/articles/` - optional outward-facing methodology and explanatory articles; not created in this repo
 - `docs/examples/` - small copyable skeletons for dated working documents
 - `docs/plans/` - execution plans with closure criteria
 - `docs/audits/` - audit methods and optional stored audit records

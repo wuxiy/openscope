@@ -14,7 +14,6 @@ These describe the current supported baseline and should usually keep stable nam
 
 Use stable names for:
 
-- `docs/process/`
 - `docs/architecture/`
 - `docs/design/`
 - `docs/references/`
@@ -25,7 +24,6 @@ Examples:
 
 - `docs/design/app-overview.md`
 - `docs/architecture/system-baseline.md`
-- `docs/process/application-development-workflow.md`
 
 Rule:
 

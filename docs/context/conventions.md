@@ -14,10 +14,7 @@ Keep it short. If a rule becomes detailed lookup material, move the detail to `d
 
 ## File-In / File-Out
 
-- Important inputs should be written to files before implementation.
-- Important outputs should be written back to the repo, not left only in chat.
-- Raw inputs belong in `docs/input/`.
-- Synthesized implementation-ready requirements belong in `docs/requirements/`.
+单一出处见 `docs/agents/workflow.md`；根 `AGENTS.md` 行为硬规则保留一句：重要结论落文件，不留在 chat。
 
 ## Design Split
 
@@ -27,11 +24,7 @@ Keep it short. If a rule becomes detailed lookup material, move the detail to `d
 
 ## Review Rule
 
-- High-risk or high-ambiguity requirement and design drafts should get an independent subagent or reviewer pass.
-- Every created plan requires independent draft review before implementation and closure audit before completion.
-- Self-review or self-recorded closure evidence cannot be used to mark a created plan complete.
-- Independent review should cite files and evidence, not only say “looks good.”
-- If no independent reviewer is available, record that limitation in the plan or log. Cold replay is not a second reviewer and never resolves protected-area or source-of-truth conflicts by itself.
+单一出处见 `docs/agents/planning-and-audit.md`（draft review 与 closure audit 规则）。
 
 ## Bug Rule
 

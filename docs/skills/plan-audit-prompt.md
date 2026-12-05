@@ -5,7 +5,7 @@ Use this prompt when independently reviewing an execution plan before implementa
 All created plans require this review.
 
 ```text
-Read `AGENTS.md`, `docs/index.md`, `docs/process/application-development-workflow.md`, the active requirement/design docs, and the active file under `docs/plans/`.
+Read `AGENTS.md`, `docs/index.md`, the active requirement/design docs, and the active file under `docs/plans/`.
 
 Audit the plan as an execution contract.
 

@@ -75,21 +75,4 @@ Do not add broad business-scenario skills as a replacement for project-specific 
 
 ## Relationship With Tool-Native Skills
 
-`docs/skills/` holds method- and audit-type skills that live inside the repository and stay portable across tools and editors. Some AI tools also support their own native skill loading (for example a project-local skills directory that the tool auto-loads). The two are complementary, not competing:
-
-- **Audit/method skills** (`docs/skills/`): repository-versioned, cross-tool portable. Provide review frameworks, checklists, and audit prompts. An AI or human can always find and read them.
-- **Operational skills** (tool-native, e.g. `.opencode/skills/`): auto-loaded by the AI tool during development. Provide framework-specific how-tos, codegen recipes, debug workflows. Not portable across tools.
-
-Which goes where:
-
-| Content | Home | Reason |
-|---------|------|--------|
-| Review/audit prompts | `docs/skills/` | Must survive tool changes, versioned with docs |
-| Framework-specific codegen recipes | Tool-native | Only useful during active coding, tool loads automatically |
-| Debug workflows for project-specific stack | Tool-native | Only useful during active debugging |
-| General development methodology | `docs/skills/` | Tool-neutral, applies regardless of environment |
-| Plan/closure audit prompts | `docs/skills/` | Required by `docs/agents/planning-and-audit.md`, must be discoverable by any reviewer |
-
-Keep routing through `AGENTS.md`, `docs/index.md`, and owner docs regardless of where a skill physically lives; skills select the work method, they do not replace owner-doc routing.
-
-The template itself stays tool-neutral and does not assume any specific AI tool. Projects that use a tool with native skill loading should set up both tracks after copying the template.
+`docs/skills/` holds method- and audit-type skills that live inside the repository and stay portable across tools and editors. 本仓库当前没有工具原生（tool-native）技能目录；若未来引入，审查/方法类技能仍应放 `docs/skills/`，框架特定操作技能放工具原生目录。无论技能存放于何处，路由始终经由 `AGENTS.md`、`docs/index.md` 与 owner docs；技能选择工作方法，不替代 owner-doc 路由。

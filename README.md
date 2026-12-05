@@ -260,7 +260,7 @@ examples/springboot-simple  Java Agent 接入与验收样例
 tools/                      BOM、文档、本地与远端验收脚本
 docs/                       架构、需求、计划、测试证据与工程记忆
 AGENTS.md                   AI agent 的入口规则与按需加载路由
-missions/、.opencode/       AGE 工作流引擎配置
+missions/                   AGE 工作流引擎的任务配置（引擎经外部 MISSION_DRIVER_HOME shim 调用）
 pom.xml、mvnw               示例应用的 Maven 构建
 ```
 

@@ -46,56 +46,6 @@ Rule:
 
 - `docs/architecture/` owns technical boundaries, module responsibilities, and cross-cutting implementation rules
 
-### What is the database truth?
-
-Primary source:
-
-- the project's database model files
-
-Examples:
-
-- `model/`
-- schema DSL files
-- ORM model definitions
-
-Rule:
-
-- database definitions are owned by model/schema artifacts, not by plan text or prose documentation
-- documentation may explain intent, but the model files are the source of truth
-
-### What is the API contract truth?
-
-Primary source:
-
-- API schema files, OpenAPI/GraphQL definitions, route definitions, or backend contract tests
-
-Rule:
-
-- prose docs may summarize API intent, but executable or schema-level API contracts win
-
-### What is the external integration truth?
-
-Primary source:
-
-- integration contract docs from the external system
-- committed adapter configuration or integration tests
-
-Rule:
-
-- do not invent external system behavior from UI requirements alone
-
-### What is the environment/deployment truth?
-
-Primary source:
-
-- deployment manifests
-- environment schema files
-- infrastructure configuration
-
-Rule:
-
-- plans and docs may describe deployment intent, but the committed deployment/config artifacts are the operational source
-
 ### How should this slice be executed and closed?
 
 Primary source:
@@ -138,7 +88,6 @@ Rule:
 - If live code and owner docs disagree, treat it as either implementation drift or stale docs; do not silently choose one.
 - If resolving a conflict changes user-visible behavior, data/model shape, API behavior, auth/permission behavior, or external integration behavior, stop and ask for confirmation.
 - If verification fails, the plan is not closed even if implementation appears complete.
-- If model/schema files and prose docs disagree on database truth, model/schema files win; update the prose docs or model intentionally.
 
 ## Legacy Or Stale-Docs Mode
 

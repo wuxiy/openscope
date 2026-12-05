@@ -25,7 +25,6 @@ Your job is not to demand template-perfect conformity. Distinguish between:
 Read at minimum:
 - `AGENTS.md`
 - `docs/index.md`
-- `docs/process/application-development-workflow.md`
 - `docs/context/project-context.md`
 - `docs/context/ai-autonomy-policy.md`
 - `docs/context/codebase-map.md`

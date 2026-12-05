@@ -48,7 +48,8 @@ This file is the AI entry point. The following `docs/context/` companions are re
 | Java build/test | `./mvnw -q -pl examples/springboot-simple -am verify`（exit 0, Java 21） |
 | BOM integrity | `./tools/resolve-bom.sh --check` |
 | Documentation check | `./tools/verify-docs.sh` |
-| Compose static check | `docker compose --env-file distribution/standalone/.env -f distribution/standalone/docker-compose.yml config --quiet` |
+| Instruction-text reference integrity | `./tools/verify-links.sh` |
+| Compose static check | `docker compose --env-file distribution/standalone/.env.example -f distribution/standalone/docker-compose.yml config --quiet`（干净检出自足；CI 亦运行） |
 | V0.1 product integration（信号/安全/相关性/Dashboard 检查） | `AGENT_JAR=dependencies/opentelemetry-javaagent.jar ./tools/verify-v0.1.sh`（2026-08-29 远端连续两次 `36/36`） |
 | Remote acceptance runner | `./tools/verify-v0.1-remote.sh`（SSH 到验证主机全流程；主机地址经环境变量 `REMOTE_HOST` 提供） |
 | Runtime doctor | `./cli/openscope doctor` |

@@ -24,12 +24,4 @@
 
 原型与实现出现实质性分歧时，把原因记入 `docs/retrospectives/`，不允许悄悄翻篇。
 
-## Optional Workflow Layers
-
-按复杂度启用；created plan 的 plan/closure audit 是强制的：
-
-- `docs/audits/` — 文档审计与重要审计记录
-- `docs/testing/` — 手动/探索性验证证据
-- `docs/retrospectives/` — 要求/原型重大缺口复盘
-- `docs/skills/` — 反复失败后沉淀可复用 prompts
-- `docs/lessons/` — 反复失败或重要恢复后的持久教训
+可选层（audits/testing/skills/lessons/retrospectives 等）的目录职责见 `docs/index.md` Directory Roles。

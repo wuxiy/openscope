@@ -15,7 +15,19 @@
 
 纯文档变更不要求 log entry。
 
+按变更类型的最小复查面：
+
+| 变更类型 | 复查 |
+|---|---|
+| 架构/边界 | `system-baseline.md`、`module-boundaries.md`、`docs/index.md`（路由变化时） |
+| 产品意图/范围 | 对应 `docs/input/`、`docs/discussions/`、`docs/requirements/`、`project-vision.md` |
+| app-layer 特性/流程 | `docs/design/` 对应文件、`docs/requirements/`（用户可见范围变化时） |
+| 非平凡实现切片 | active plan、`docs/logs/`、必要时 `docs/testing/` |
+| 回归/根因发现 | `docs/bugs/`、必要时 `docs/retrospectives/` 与受影响 owner doc |
+
 Verification 完全通过（full green）时：在 log entry 和 git commit message 中记录 verification 状态，为未来 debugging 提供可靠 known-good baseline。非显而易见的回归写入 `docs/bugs/`。
+
+指令文件的引用路径完整性由 `./tools/verify-links.sh` 强制；组件版本与 BOM 的一致性由 `./tools/verify-docs.sh` 强制——修改指令文档或版本相关文件后先跑这两个检查。
 
 ## Verification Baseline
 

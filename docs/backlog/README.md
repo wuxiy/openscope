@@ -49,13 +49,7 @@ Example ready row after setup:
 
 ## AI Autonomy Values
 
-Use the values from `docs/context/ai-autonomy-policy.md`:
-
-- `implement`
-- `plan-first`
-- `ask-first`
-- `research-only`
-- `blocked`
+取值与语义见 `docs/context/ai-autonomy-policy.md` Autonomy Levels。
 
 ## Selection Rule
 
