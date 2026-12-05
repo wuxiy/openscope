@@ -13,6 +13,8 @@ The backlog is not a replacement for requirements, owner docs, or plans. It only
 | P0       | V0.1 standalone 发行版（三信号闭环 + 基础 Dashboard + 最小 CLI） | `docs/requirements/2026-08-27-1937-v0.1-standalone-distribution.md` | `docs/architecture/v0.1-standalone-contract.md` | `docs/plans/2026-08-29-1502-v0.1-acceptance-remediation-plan.md`（completed） | `done` | `plan-first` | `none` | 2026-08-29 |
 | P1       | Central 拓扑与跨网络安全 | 待 V0.1 验收后综合 | `OpenScope-技术架构.md` §14.2/§17 | none | `idea` | `ask-first` | 依赖 P0 关闭；认证/TLS/租户合同未建立 | 2026-08-27 |
 | P2       | Spring Boot Starter 与自研 Java 模块 | 待 V0.1 验收和真实 Agent 缺口后综合 | `docs/architecture/module-boundaries.md` java/* | none | `idea` | `plan-first` | 依赖 P0 关闭与真实需求证据 | 2026-08-27 |
+| P3       | resolver 解析源对齐与 RepoDigest 取值加固 | 待综合（输入：`docs/analysis/2026-12-05-1300-instruction-ablation-results.md` §3 V1/V3、§8） | `OpenScope-技术架构.md` §20 | none | `idea` | `ask-first` | ghcr/docker.io digest 分歧与 mirror RepoDigest 事实需 maintainer 裁决（版本策略保护区） | 2026-12-06 |
+| P4       | `cli/openscope` doctor 查询镜像 fallback 去 hardcoded tag | 待综合 | `docs/architecture/module-boundaries.md` cli/* | none | `idea` | `plan-first` | fallback 语义需裁决：fail-closed 或从 BOM 注入兜底 | 2026-12-06 |
 
 后续切片从《OpenScope-项目架构》§15 演进路线推导；V0.2/V0.3 内容在 V0.1 验收后再行分解。
 
