@@ -24,7 +24,7 @@ images:
     repo: prom/prometheus
     tag: v3.14.0
     digest: sha256:5ce7540c3c00ef4ab0c9d2c995c6a5b9c421f44b4a115d97a2c7af3b1c21cbb0
-    source: docker.io (deployed as prom/prometheus); digest resolved through the ghcr.io/prometheus/prometheus registry API
+    source: docker.io (deployed as prom/prometheus); digest resolved via docker.io registry API / daemon RepoDigest (maintainer 2026-12-06; previously via ghcr API, whose index digest diverges from docker.io from v3.16.0)
     resolved_at: "2026-08-28"
     notes: native OTLP receiver via --web.enable-otlp-receiver
   tempo:

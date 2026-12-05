@@ -132,7 +132,10 @@ cmd_doctor() {
   check_docker
   load_env
   load_bom_env
-  query_image="${OPEN_SCOPE_QUERY_IMAGE:-curlimages/curl:8.10.1}"
+  if [ -z "${OPEN_SCOPE_QUERY_IMAGE:-}" ]; then
+    die "OPEN_SCOPE_QUERY_IMAGE not set: BOM injection missing (no hardcoded fallback)"
+  fi
+  query_image="$OPEN_SCOPE_QUERY_IMAGE"
   grafana_url="http://127.0.0.1:$GRAFANA_PORT"
 
   doctor_ok() { echo "  OK   $*"; }

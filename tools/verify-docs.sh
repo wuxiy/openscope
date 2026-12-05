@@ -139,20 +139,20 @@ for df in README.md docs/context/project-context.md docs/architecture/system-bas
 done
 [ "$docver_fail" -eq 0 ] && echo "  ok README/project-context/system-baseline contain no BOM-contradicting versions"
 
-# component tags live in bom.yaml only; a tag literal in a tool script is a drift
-# surface an upgrade will miss. resolve-bom.sh plan() is covered by the parity check
-# above; cli/openscope keeps one fallback default pending maintainer review.
+# component tags live in bom.yaml only; a tag literal in a tool script or the CLI is
+# a drift surface an upgrade will miss. resolve-bom.sh plan() is covered by the parity
+# check above and stays excluded.
 hard_fail=0
 while IFS= read -r tag; do
   [ -n "$tag" ] || continue
   tag_re="$(printf '%s' "$tag" | sed 's/\./\\./g')"
-  hits="$(grep -nE "(^|[^0-9A-Za-z.])${tag_re}([^0-9.]|$)" tools/*.sh distribution/standalone/docker-compose.yml 2>/dev/null | grep -v '^tools/resolve-bom.sh:' || true)"
+  hits="$(grep -nE "(^|[^0-9A-Za-z.])${tag_re}([^0-9.]|$)" tools/*.sh cli/openscope distribution/standalone/docker-compose.yml 2>/dev/null | grep -v '^tools/resolve-bom.sh:' || true)"
   if [ -n "$hits" ]; then
     echo "  FAIL component tag '$tag' hardcoded outside bom.yaml:"; printf '%s\n' "$hits" | sed 's/^/    /'
     hard_fail=1
   fi
 done < <(awk '/^images:/{on=1} /^agents:/{on=0} on && /^    tag:/{sub(/^[^:]*: */,""); print}' distribution/bom.yaml)
-if [ "$hard_fail" -eq 0 ]; then echo "  ok no component tag literals in tools/ or compose outside resolve-bom.sh plan()"; else fail=1; fi
+if [ "$hard_fail" -eq 0 ]; then echo "  ok no component tag literals in tools/, cli/, or compose outside resolve-bom.sh plan()"; else fail=1; fi
 
 # roadmaps consumed by the mission engine must keep the status-section heading its
 # parser matches; any other heading yields zero phases (see docs/backlog/00-roadmap-authoring-guide.md)

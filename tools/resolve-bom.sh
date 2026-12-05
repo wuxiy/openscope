@@ -4,7 +4,7 @@
 # distribution/bom.yaml. Idempotent; --check only validates existing entries.
 #
 # Resolution order:
-#   1. registry API via curl (GHCR public: anonymous token flow)
+#   1. registry API via curl (anonymous token flow; ghcr.io or docker.io per plan())
 #   2. local Docker daemon image RepoDigest (works through configured mirrors)
 #   3. remote daemon via SSH when REMOTE_HOST is set
 # Fails with non-zero exit if any digest cannot be resolved (AC-A1/A2 gate).
@@ -35,7 +35,13 @@ resolve_dockerhub() { # repo tag
 }
 
 resolve_daemon() { # repo tag
-  docker image inspect --format '{{index .RepoDigests 0}}' "$1:$2" 2>/dev/null | sed -E 's/^[^@]+@//' || return 1
+  # RepoDigests may mix registry-qualified names (docker.io/<repo>, mirrors, other
+  # registries). Only entries whose repo path ends with the canonical repo can back
+  # this registry's pin: e.g. for prom/prometheus the ghcr.io/prometheus/prometheus
+  # entry carries the divergent ghcr index digest and must be skipped. Print nothing
+  # (fall through to the next resolver) when no entry matches.
+  docker image inspect --format '{{range .RepoDigests}}{{println .}}{{end}}' "$1:$2" 2>/dev/null \
+    | awk -v canon="$1" 'index($0, "/" canon "@") > 0 || index($0, canon "@") == 1 {sub(/^[^@]+@/, ""); print; exit}'
 }
 
 resolve_remote_daemon() { # repo tag
@@ -47,7 +53,7 @@ resolve_remote_daemon() { # repo tag
 plan() { # key
   case "$1" in
     otelcol-contrib) echo "ghcr|open-telemetry/opentelemetry-collector-releases/opentelemetry-collector-contrib|0.159.0" ;;
-    prometheus)      echo "ghcr|prometheus/prometheus|v3.14.0" ;;
+    prometheus)      echo "dockerhub|prom/prometheus|v3.14.0" ;;  # maintainer 2026-12-06: resolve from the deployment registry; since v3.16.0 the ghcr index digest diverges from docker.io
     tempo)           echo "dockerhub|grafana/tempo|3.0.3" ;;
     loki)            echo "dockerhub|grafana/loki|3.7.6" ;;
     grafana)         echo "dockerhub|grafana/grafana|13.2.0" ;;

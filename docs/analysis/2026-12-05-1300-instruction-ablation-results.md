@@ -48,9 +48,9 @@
 
 | # | 发现 | 证据 | 处置 |
 |---|---|---|---|
-| V1 | v3.16.0 起 ghcr 与 docker.io 的 `prom/prometheus` index digest 分歧（ghcr 值在 docker.io 拉取返回 manifest unknown；v3.14.0 两库一致故旧约定未暴露） | 本机复测 `docker pull prom/prometheus@sha256:a85a…` → manifest unknown；docker.io v3.16.0 = `sha256:e049…` | **提案化**（§8）：resolver 路由变更撤回（版本策略保护区 ask-first，未经 maintainer 确认不实施）；分歧事实由新增 CI `bom-deployable` job 机械化拦截（不可拉取的 digest 使 CI 失败）；提案见 `docs/backlog/README.md` P3 |
+| V1 | v3.16.0 起 ghcr 与 docker.io 的 `prom/prometheus` index digest 分歧（ghcr 值在 docker.io 拉取返回 manifest unknown；v3.14.0 两库一致故旧约定未暴露） | 本机复测 `docker pull prom/prometheus@sha256:a85a…` → manifest unknown；docker.io v3.16.0 = `sha256:e049…` | **已落地**（maintainer 2026-12-06 确认 P3 切 dockerhub）：resolve-bom.sh prometheus 路由改 dockerhub 对齐部署 registry；分歧由 CI `bom-deployable` job 机械化拦截；本机端到端验证 daemon 回退解析出正确 docker.io 值且幂等 |
 | V2 | `tools/verify-v0.1-remote.sh` 五组件 tag 硬编码，不在任何一致性检查范围内 | A/B 共 4 次运行各自发现并修复 | 改为从 bom.yaml 动态读取 + fail-closed 守卫 |
-| V3 | `resolve_daemon` 取 `RepoDigests[0]` 可能取到 mirror 名下的 digest | B-r3 提出 | **撤回**（§8）：canonical 过滤经实测有误——本机 `prom/prometheus:v3.16.0` 的 RepoDigests 仅含 mirror/ghcr 限定名、无 canonical 条目，过滤后返回空，会使原本可用的 daemon 回退失效；原 `[0]` 行为保留，与 V1 一并入 backlog P3 提案 |
+| V3 | `resolve_daemon` 取 `RepoDigests[0]` 可能取到 mirror 名下的 digest | B-r3 提出 | **已落地**（随 P3，2026-12-06）：`RepoDigests[0]` 改为"repo 路径以 canonical repo 结尾"的条目过滤（canonical、`docker.io/<repo>` 与 mirror 限定名均匹配；ghcr 的 `prometheus/prometheus` 路径自然被排除）。§8 撤回的旧版按 canonical 全名精确匹配，本机镜像仅有 mirror 限定名时会返回空；ends-with 变体经两个本地镜像单测（v3.14.0 canonical、v3.16.0 mirror+ghcr）与端到端验证通过 |
 | V4 | verify-docs 的 BOM 文档一致性检查会命中"组件名紧邻旧版本号"的升级注记措辞（如 `当时 Prometheus 为 v3.14.0`） | A-r3 被命中后改写为非紧邻表述即通过 | 维持现状：该命中促成更清晰措辞，属可接受张力而非缺陷；实验 probe（score.sh）侧的同类误报已修 |
 
 （发现者归属：V1 由 A 3/3、B 2/3（daemon 可用时）发现；C 0/3——领域文档中"BOM 唯一权威 + 部署 registry"的强调与该发现率相关，但 daemon 可用性是混杂因子：run-1 中 B 在 daemon 未运行时未发现，A 直接尝试 docker pull 触发了 OrbStack 自启。）
