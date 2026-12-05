@@ -31,7 +31,6 @@ MANIFEST=(
   docs/skills/README.md
   docs/backlog/README.md
   docs/backlog/00-roadmap-authoring-guide.md
-  docs/plans/README.md
   docs/plans/00-plan-authoring-and-execution-guide.md
   docs/architecture/README.md
 )

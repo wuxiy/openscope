@@ -150,29 +150,44 @@ for f in $KEYFILES; do
   if [ "$l" = "$r" ]; then say "  ok digest match $f"; else say "  FAIL digest MISMATCH $f ($l vs $r)"; exit 1; fi
 done
 
-# --- env (grafana on 13001, non-default password, BOM digests from local bom.yaml) ---
+# --- env (grafana on 13001, non-default password, BOM tags AND digests from local bom.yaml) ---
 say "== env =="
 GF_PW="OpenScope$(date +%s)Qa1x"   # non-default, ASCII-safe (no $, backtick, quotes), kept only on remote
-D_OTEL="$(awk '/^  otelcol-contrib:/{on=1} on && /^    digest:/{sub(/^[^:]*: */,"");print;exit}' distribution/bom.yaml)"
-D_PROM="$(awk '/^  prometheus:/{on=1} on && /^    digest:/{sub(/^[^:]*: */,"");print;exit}' distribution/bom.yaml)"
-D_TEMPO="$(awk '/^  tempo:/{on=1} on && /^    digest:/{sub(/^[^:]*: */,"");print;exit}' distribution/bom.yaml)"
-D_LOKI="$(awk '/^  loki:/{on=1} on && /^    digest:/{sub(/^[^:]*: */,"");print;exit}' distribution/bom.yaml)"
-D_GRAF="$(awk '/^  grafana:/{on=1} on && /^    digest:/{sub(/^[^:]*: */,"");print;exit}' distribution/bom.yaml)"
+bom_field() { awk -v k="^  $2:" -v f="^    $1:" '$0 ~ k {on=1} on && $0 ~ f {sub(/^[^:]*: */,"");print;exit}' distribution/bom.yaml; }
+D_OTEL="$(bom_field digest otelcol-contrib)"
+T_OTEL="$(bom_field tag otelcol-contrib)"
+D_PROM="$(bom_field digest prometheus)"
+T_PROM="$(bom_field tag prometheus)"
+D_TEMPO="$(bom_field digest tempo)"
+T_TEMPO="$(bom_field tag tempo)"
+D_LOKI="$(bom_field digest loki)"
+T_LOKI="$(bom_field tag loki)"
+D_GRAF="$(bom_field digest grafana)"
+T_GRAF="$(bom_field tag grafana)"
+# fail closed: a missing tag or malformed digest must not silently write a mixed-pin .env
+for v in T_OTEL T_PROM T_TEMPO T_LOKI T_GRAF; do
+  eval "val=\$$v"
+  if [ -z "$val" ]; then say "  FAIL bom.yaml tag for $v is empty"; exit 1; fi
+done
+for v in D_OTEL D_PROM D_TEMPO D_LOKI D_GRAF; do
+  eval "val=\$$v"
+  printf '%s\n' "$val" | grep -qE '^sha256:[0-9a-f]{64}$' || { say "  FAIL bom.yaml digest for $v is not sha256:<64 hex> (got '$val')"; exit 1; }
+done
 remote "
 set -a
 cat > $R/distribution/standalone/.env <<EOF
 GF_ADMIN_USER=admin
 GF_ADMIN_PASSWORD=$GF_PW
 GRAFANA_PORT=13001
-OPEN_SCOPE_BOM_OTELCOL=0.159.0
+OPEN_SCOPE_BOM_OTELCOL=$T_OTEL
 OPEN_SCOPE_BOM_OTELCOL_DIGEST=$D_OTEL
-OPEN_SCOPE_BOM_PROMETHEUS=v3.14.0
+OPEN_SCOPE_BOM_PROMETHEUS=$T_PROM
 OPEN_SCOPE_BOM_PROMETHEUS_DIGEST=$D_PROM
-OPEN_SCOPE_BOM_TEMPO=3.0.3
+OPEN_SCOPE_BOM_TEMPO=$T_TEMPO
 OPEN_SCOPE_BOM_TEMPO_DIGEST=$D_TEMPO
-OPEN_SCOPE_BOM_LOKI=3.7.6
+OPEN_SCOPE_BOM_LOKI=$T_LOKI
 OPEN_SCOPE_BOM_LOKI_DIGEST=$D_LOKI
-OPEN_SCOPE_BOM_GRAFANA=13.2.0
+OPEN_SCOPE_BOM_GRAFANA=$T_GRAF
 OPEN_SCOPE_BOM_GRAFANA_DIGEST=$D_GRAF
 EOF
 chmod 600 $R/distribution/standalone/.env

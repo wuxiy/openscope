@@ -22,6 +22,32 @@ jobs:
           docker compose --env-file distribution/standalone/.env.example \
             -f distribution/standalone/docker-compose.yml config --quiet
 
+  bom-deployable:
+    name: BOM digest deployability
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify each pinned digest is pullable from its deployment registry
+        run: |
+          bad=0
+          while IFS='|' read -r key repo tag digest; do
+            [ -n "$key" ] || continue
+            echo "checking $repo@$digest"
+            if ! docker buildx imagetools inspect "$repo@$digest" >/dev/null 2>&1; then
+              echo "FAIL $key: $repo@$digest not pullable (registry/tag divergence?)"
+              bad=1
+            fi
+          done < <(awk '
+            /^images:/ {inimg=1; next}
+            /^agents:/ {inimg=0}
+            inimg && /^  [a-z][a-z-]*:/ {key=$1; sub(":","",key)}
+            inimg && /^    repo:/ {repo=$2}
+            inimg && /^    tag:/ {tag=$2}
+            inimg && /^    digest:/ {print key "|" repo "|" tag "|" $2; key=""}
+          ' distribution/bom.yaml)
+          [ "$bad" -eq 0 ] && echo "BOM digest deployability PASSED"
+          exit "$bad"
+
   build:
     name: Maven build (examples/springboot-simple)
     runs-on: ubuntu-latest
